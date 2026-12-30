@@ -25,8 +25,7 @@ meta: MetaSchema = {
     "id": "cc_ubuntu_autoinstall",
     "name": "Ubuntu Autoinstall",
     "title": "Support Ubuntu live-server install syntax",
-    "description": dedent(
-        """\
+    "description": dedent("""\
         Ubuntu's autoinstall YAML supports single-system automated installs
         in either the live-server install, via the ``subiquity`` snap, or the
         next generation desktop installer, via `ubuntu-desktop-install` snap.
@@ -41,12 +40,9 @@ meta: MetaSchema = {
 
         For more details on Ubuntu's autoinstaller:
             https://ubuntu.com/server/docs/install/autoinstall
-    """
-    ),
+    """),
     "distros": distros,
-    "examples": [
-        dedent(
-            """\
+    "examples": [dedent("""\
             # Tell the live-server installer to provide dhcp6 network config
             # and LVM on a disk matching the serial number prefix CT
             autoinstall:
@@ -61,9 +57,7 @@ meta: MetaSchema = {
                   name: lvm
                   match:
                     serial: CT*
-        """
-        )
-    ],
+        """)],
     "frequency": PER_ONCE,
     "activate_by_schema_keys": ["autoinstall"],
 }

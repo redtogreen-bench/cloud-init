@@ -409,7 +409,7 @@ class Renderer(renderer.Renderer):
                 # by using `Literal` when supported.
                 for match in ["bond_", "bond-"]:
                     bond_params = _get_params_dict_by_match(ifcfg, match)
-                    for (param, value) in bond_params.items():
+                    for param, value in bond_params.items():
                         newname = v2_bond_map.get(param.replace("_", "-"))
                         if newname is None:
                             continue
@@ -445,7 +445,7 @@ class Renderer(renderer.Renderer):
                 # Previous cast is needed to help mypy to know that the key is
                 # present in `NET_CONFIG_TO_V2`. This could probably be removed
                 # by using `Literal` when supported.
-                for (param, value) in params.items():
+                for param, value in params.items():
                     newname = v2_bridge_map.get(param)
                     if newname is None:
                         continue
@@ -454,7 +454,7 @@ class Renderer(renderer.Renderer):
                         # <interface> <value> -> <interface>: int(<value>)
                         newvalue = {}
                         for val in value:
-                            (port, portval) = val.split()
+                            port, portval = val.split()
                             newvalue[port] = int(portval)
                         br_config.update({newname: newvalue})
 

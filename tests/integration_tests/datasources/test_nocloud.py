@@ -1,4 +1,5 @@
 """NoCloud datasource integration tests."""
+
 import pytest
 from pycloudlib.lxd.instance import LXDInstance
 

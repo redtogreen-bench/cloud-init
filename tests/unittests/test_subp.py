@@ -116,7 +116,7 @@ class TestSubp(CiTestCase):
         """subp can run a bytestring command if shell is True."""
         tmp_file = self.tmp_path("test.out")
         cmd = "echo HI MOM >> {tmp_file}".format(tmp_file=tmp_file)
-        (out, _err) = subp.subp(cmd.encode("utf-8"), shell=True)
+        out, _err = subp.subp(cmd.encode("utf-8"), shell=True)
         self.assertEqual("", out)
         self.assertEqual("", _err)
         self.assertEqual("HI MOM\n", util.load_file(tmp_file))
@@ -125,7 +125,7 @@ class TestSubp(CiTestCase):
         """subp can run a string command if shell is True."""
         tmp_file = self.tmp_path("test.out")
         cmd = "echo HI MOM >> {tmp_file}".format(tmp_file=tmp_file)
-        (out, _err) = subp.subp(cmd, shell=True)
+        out, _err = subp.subp(cmd, shell=True)
         self.assertEqual("", out)
         self.assertEqual("", _err)
         self.assertEqual("HI MOM\n", util.load_file(tmp_file))
@@ -134,11 +134,11 @@ class TestSubp(CiTestCase):
         # The given bytes contain utf-8 accented characters as seen in e.g.
         # the "deja dup" package in Ubuntu.
         cmd = self.printf_cmd(self.utf8_valid_2)
-        (out, _err) = subp.subp(cmd, capture=True)
+        out, _err = subp.subp(cmd, capture=True)
         self.assertEqual(out, self.utf8_valid_2.decode("utf-8"))
 
     def test_subp_respects_decode_false(self):
-        (out, err) = subp.subp(
+        out, err = subp.subp(
             self.stdin2out, capture=True, decode=False, data=self.utf8_valid
         )
         self.assertTrue(isinstance(out, bytes))
@@ -147,19 +147,19 @@ class TestSubp(CiTestCase):
 
     def test_subp_decode_ignore(self):
         # this executes a string that writes invalid utf-8 to stdout
-        (out, _err) = subp.subp(
+        out, _err = subp.subp(
             self.printf_cmd("abc\\xaadef"), capture=True, decode="ignore"
         )
         self.assertEqual(out, "abcdef")
 
     def test_subp_decode_strict_valid_utf8(self):
-        (out, _err) = subp.subp(
+        out, _err = subp.subp(
             self.stdin2out, capture=True, decode="strict", data=self.utf8_valid
         )
         self.assertEqual(out, self.utf8_valid.decode("utf-8"))
 
     def test_subp_decode_invalid_utf8_replaces(self):
-        (out, _err) = subp.subp(
+        out, _err = subp.subp(
             self.stdin2out, capture=True, data=self.utf8_invalid
         )
         expected = self.utf8_invalid.decode("utf-8", "replace")
@@ -177,7 +177,7 @@ class TestSubp(CiTestCase):
 
     def test_subp_capture_stderr(self):
         data = b"hello world"
-        (out, err) = subp.subp(
+        out, err = subp.subp(
             self.stdin2err,
             capture=True,
             decode=False,
@@ -221,7 +221,7 @@ class TestSubp(CiTestCase):
             )
 
     def test_returns_none_if_no_capture(self):
-        (out, err) = subp.subp(self.stdin2out, data=b"", capture=False)
+        out, err = subp.subp(self.stdin2out, data=b"", capture=False)
         self.assertIsNone(err)
         self.assertIsNone(out)
 

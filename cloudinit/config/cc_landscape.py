@@ -66,8 +66,7 @@ meta: MetaSchema = {
     "description": MODULE_DESCRIPTION,
     "distros": distros,
     "examples": [
-        dedent(
-            """\
+        dedent("""\
             # To discover additional supported client keys, run
             # man landscape-config.
             landscape:
@@ -81,19 +80,15 @@ meta: MetaSchema = {
                     computer_title: "footitle"
                     registration_key: "fookey"
                     account_name: "fooaccount"
-            """
-        ),
-        dedent(
-            """\
+            """),
+        dedent("""\
             # Minimum viable config requires account_name and computer_title
             landscape:
                 client:
                     computer_title: kiosk 1
                     account_name: Joe's Biz
-            """
-        ),
-        dedent(
-            """\
+            """),
+        dedent("""\
            # To install landscape-client from a PPA, specify apt.sources
            apt:
                sources:
@@ -103,8 +98,7 @@ meta: MetaSchema = {
                client:
                  account_name: myaccount
                  computer_title: himom
-           """
-        ),
+           """),
     ],
     "frequency": PER_INSTANCE,
     "activate_by_schema_keys": ["landscape"],

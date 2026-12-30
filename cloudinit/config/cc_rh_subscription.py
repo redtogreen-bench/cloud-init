@@ -35,23 +35,18 @@ meta: MetaSchema = {
     "distros": ["fedora", "rhel", "openeuler"],
     "frequency": PER_INSTANCE,
     "examples": [
-        dedent(
-            """\
+        dedent("""\
             rh_subscription:
                 username: joe@foo.bar
                 ## Quote your password if it has symbols to be safe
                 password: '1234abcd'
-            """
-        ),
-        dedent(
-            """\
+            """),
+        dedent("""\
             rh_subscription:
                 activation-key: foobar
                 org: 12345
-            """
-        ),
-        dedent(
-            """\
+            """),
+        dedent("""\
             rh_subscription:
                 activation-key: foobar
                 org: 12345
@@ -70,8 +65,7 @@ meta: MetaSchema = {
                 rhsm-baseurl: http://url
                 # Alter the server hostname in /etc/rhsm/rhsm.conf
                 server-hostname: foo.bar.com
-            """
-        ),
+            """),
     ],
     "activate_by_schema_keys": ["rh_subscription"],
 }

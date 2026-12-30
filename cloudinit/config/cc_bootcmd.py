@@ -28,8 +28,7 @@ meta: MetaSchema = {
     "id": "cc_bootcmd",
     "name": "Bootcmd",
     "title": "Run arbitrary commands early in the boot process",
-    "description": dedent(
-        """\
+    "description": dedent("""\
         This module runs arbitrary commands very early in the boot process,
         only slightly after a boothook would run. This is very similar to a
         boothook, but more user friendly. The environment variable
@@ -45,18 +44,13 @@ meta: MetaSchema = {
 
           when writing files, do not use /tmp dir as it races with
           systemd-tmpfiles-clean LP: #1707222. Use /run/somedir instead.
-    """
-    ),
+    """),
     "distros": distros,
-    "examples": [
-        dedent(
-            """\
+    "examples": [dedent("""\
         bootcmd:
             - echo 192.168.1.130 us.archive.ubuntu.com > /etc/hosts
             - [ cloud-init-per, once, mymkfs, mkfs, /dev/vdb ]
-    """
-        )
-    ],
+    """)],
     "frequency": PER_ALWAYS,
     "activate_by_schema_keys": ["bootcmd"],
 }

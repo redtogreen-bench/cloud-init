@@ -52,16 +52,13 @@ meta: MetaSchema = {
     "distros": [ALL_DISTROS],
     "frequency": PER_INSTANCE,
     "examples": [
-        dedent(
-            """\
+        dedent("""\
             # Set a default password that would need to be changed
             # at first login
             ssh_pwauth: true
             password: password1
-            """
-        ),
-        dedent(
-            """\
+            """),
+        dedent("""\
             # Disable ssh password authentication
             # Don't require users to change their passwords on next login
             # Set the password for user1 to be 'password1' (OS does hashing)
@@ -79,8 +76,7 @@ meta: MetaSchema = {
                   password: $6$rounds=4096$5DJ8a9WMTEzIo5J4$Yms6imfeBvf3Yfu84mQBerh18l7OR1Wm1BJXZqFSpJ6BVas0AYJqIjP7czkOaAZHZi1kxQ5Y1IhgWN8K9NgxR1
                 - name: user3
                   type: RANDOM
-            """  # noqa
-        ),
+            """),  # noqa
     ],
     "activate_by_schema_keys": [],
 }
@@ -210,8 +206,8 @@ def handle(name: str, cfg: Config, cloud: Cloud, args: list) -> None:
         expire = util.get_cfg_option_bool(chfg, "expire", expire)
 
     if not (users_list or plist) and password:
-        (users, _groups) = ug_util.normalize_users_groups(cfg, distro)
-        (user, _user_config) = ug_util.extract_default(users)
+        users, _groups = ug_util.normalize_users_groups(cfg, distro)
+        user, _user_config = ug_util.extract_default(users)
         if user:
             plist = ["%s:%s" % (user, password)]
         else:

@@ -7,7 +7,7 @@
 #
 # This file is part of cloud-init. See LICENSE file for license information.
 
-""" Mcollective: Install, configure and start mcollective"""
+"""Mcollective: Install, configure and start mcollective"""
 
 import errno
 import io
@@ -54,8 +54,7 @@ meta: MetaSchema = {
     "description": MODULE_DESCRIPTION,
     "distros": distros,
     "examples": [
-        dedent(
-            """\
+        dedent("""\
             # Provide server private and public key and provide the following
             # config settings in /etc/mcollective/server.cfg:
             # loglevel: debug
@@ -78,8 +77,7 @@ meta: MetaSchema = {
                     -------BEGIN CERTIFICATE--------
                     <cert data>
                     -------END CERTIFICATE--------
-            """
-        ),
+            """),
     ],
     "frequency": PER_INSTANCE,
     "activate_by_schema_keys": ["mcollective"],

@@ -168,14 +168,15 @@ class DataSourceLXD(sources.DataSource):
     _network_config: Union[Dict, str] = sources.UNSET
     _crawled_metadata: Union[Dict, str] = sources.UNSET
 
-    sensitive_metadata_keys: Tuple[
-        str, ...
-    ] = sources.DataSource.sensitive_metadata_keys + (
-        "user.meta-data",
-        "user.vendor-data",
-        "user.user-data",
-        "cloud-init.user-data",
-        "cloud-init.vendor-data",
+    sensitive_metadata_keys: Tuple[str, ...] = (
+        sources.DataSource.sensitive_metadata_keys
+        + (
+            "user.meta-data",
+            "user.vendor-data",
+            "user.user-data",
+            "cloud-init.user-data",
+            "cloud-init.vendor-data",
+        )
     )
 
     skip_hotplug_detect = True
@@ -383,9 +384,9 @@ class _MetaDataReader:
                 # aliases before user.*. This allows user.* keys to act as
                 # fallback config on old LXD, with new cloud-init images.
                 if CONFIG_KEY_ALIASES[cfg_key] not in config:
-                    config[
-                        CONFIG_KEY_ALIASES[cfg_key]
-                    ] = config_route_response.text
+                    config[CONFIG_KEY_ALIASES[cfg_key]] = (
+                        config_route_response.text
+                    )
                 else:
                     LOG.warning(
                         "Ignoring LXD config %s in favor of %s value.",

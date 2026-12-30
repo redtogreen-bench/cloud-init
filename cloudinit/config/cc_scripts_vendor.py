@@ -33,27 +33,21 @@ meta: MetaSchema = {
     "distros": [ALL_DISTROS],
     "frequency": PER_INSTANCE,
     "examples": [
-        dedent(
-            """\
+        dedent("""\
             vendor_data:
               enabled: true
               prefix: /usr/bin/ltrace
-            """
-        ),
-        dedent(
-            """\
+            """),
+        dedent("""\
             vendor_data:
               enabled: true
               prefix: [timeout, 30]
-            """
-        ),
-        dedent(
-            """\
+            """),
+        dedent("""\
             # Vendor data will not be processed
             vendor_data:
               enabled: false
-            """
-        ),
+            """),
     ],
     "activate_by_schema_keys": [],
 }

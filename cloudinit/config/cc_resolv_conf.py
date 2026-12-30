@@ -72,9 +72,7 @@ meta: MetaSchema = {
         "openeuler",
     ],
     "frequency": PER_INSTANCE,
-    "examples": [
-        dedent(
-            """\
+    "examples": [dedent("""\
             manage_resolv_conf: true
             resolv_conf:
               nameservers:
@@ -90,9 +88,7 @@ meta: MetaSchema = {
               options:
                 rotate: true
                 timeout: 1
-            """
-        )
-    ],
+            """)],
     "activate_by_schema_keys": ["manage_resolv_conf"],
 }
 

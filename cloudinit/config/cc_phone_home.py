@@ -66,15 +66,12 @@ meta: MetaSchema = {
     "distros": [ALL_DISTROS],
     "frequency": PER_INSTANCE,
     "examples": [
-        dedent(
-            """\
+        dedent("""\
             phone_home:
                 url: http://example.com/$INSTANCE_ID/
                 post: all
-            """
-        ),
-        dedent(
-            """\
+            """),
+        dedent("""\
             phone_home:
                 url: http://example.com/$INSTANCE_ID/
                 post:
@@ -85,8 +82,7 @@ meta: MetaSchema = {
                     - hostname
                     - fqdn
                 tries: 5
-            """
-        ),
+            """),
     ],
     "activate_by_schema_keys": ["phone_home"],
 }
@@ -154,7 +150,7 @@ def handle(name: str, cfg: Config, cloud: Cloud, args: list) -> None:
         "pub_key_ed25519": "/etc/ssh/ssh_host_ed25519_key.pub",
     }
 
-    for (n, path) in pubkeys.items():
+    for n, path in pubkeys.items():
         try:
             all_keys[n] = util.load_file(path)
         except Exception:
@@ -176,7 +172,7 @@ def handle(name: str, cfg: Config, cloud: Cloud, args: list) -> None:
 
     # Get them read to be posted
     real_submit_keys = {}
-    for (k, v) in submit_keys.items():
+    for k, v in submit_keys.items():
         if v is None:
             real_submit_keys[k] = "N/A"
         else:

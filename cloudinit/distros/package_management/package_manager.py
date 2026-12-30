@@ -18,8 +18,7 @@ class PackageManager(ABC):
         return cls(runner)
 
     @abstractmethod
-    def update_package_sources(self):
-        ...
+    def update_package_sources(self): ...
 
     @abstractmethod
     def install_packages(self, pkglist: Iterable) -> UninstalledPackages:

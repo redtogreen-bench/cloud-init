@@ -84,7 +84,7 @@ def translate_network(settings):
     # Figure out where each iface section is
     ifaces = []
     consume = {}
-    for (cmd, args) in entries:
+    for cmd, args in entries:
         if cmd == "iface":
             if consume:
                 ifaces.append(consume)
@@ -94,7 +94,7 @@ def translate_network(settings):
             consume[cmd] = args
     # Check if anything left over to consume
     absorb = False
-    for (cmd, args) in consume.items():
+    for cmd, args in consume.items():
         if cmd == "iface":
             absorb = True
     if absorb:
@@ -172,7 +172,7 @@ def translate_network(settings):
         else:
             real_ifaces[dev_name] = iface_info
     # Check for those that should be started on boot via 'auto'
-    for (cmd, args) in entries:
+    for cmd, args in entries:
         args = args.split(None)
         if not args:
             continue

@@ -13,8 +13,7 @@ from cloudinit.config import Config
 from cloudinit.config.schema import MetaSchema, get_meta_doc
 from cloudinit.settings import PER_INSTANCE
 
-MODULE_DESCRIPTION = dedent(
-    """\
+MODULE_DESCRIPTION = dedent("""\
 Wireguard module provides a dynamic interface for configuring
 Wireguard (as a peer or server) in an easy way.
 
@@ -45,8 +44,7 @@ Wireguard network) are finished before continuing the cloud-init
     package or symlink it to systemd's ``resolvectl``, otherwise ``wg-quick``
     commands will throw an error message that executable ``resolvconf`` is
     missing which leads wireguard module to fail.
-"""
-)
+""")
 
 meta: MetaSchema = {
     "id": "cc_wireguard",
@@ -57,8 +55,7 @@ meta: MetaSchema = {
     "frequency": PER_INSTANCE,
     "activate_by_schema_keys": ["wireguard"],
     "examples": [
-        dedent(
-            """\
+        dedent("""\
     # Configure one or more WG interfaces and provide optional readinessprobes
     wireguard:
       interfaces:
@@ -86,8 +83,7 @@ meta: MetaSchema = {
         - 'systemctl restart service'
         - 'curl https://webhook.endpoint/example'
         - 'nc -zv some-service-fqdn 443'
-    """
-        ),
+    """),
     ],
 }
 

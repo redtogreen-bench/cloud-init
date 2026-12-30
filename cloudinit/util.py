@@ -762,7 +762,7 @@ def get_cfg_by_path(yobj, keyp, default=None):
 
 
 def fixup_output(cfg, mode):
-    (outfmt, errfmt) = get_output_cfg(cfg, mode)
+    outfmt, errfmt = get_output_cfg(cfg, mode)
     redirect_output(outfmt, errfmt)
     return (outfmt, errfmt)
 
@@ -812,7 +812,7 @@ def redirect_output(outfmt, errfmt, o_out=None, o_err=None):
 
     if outfmt:
         LOG.debug("Redirecting %s to %s", o_out, outfmt)
-        (mode, arg) = outfmt.split(" ", 1)
+        mode, arg = outfmt.split(" ", 1)
         if mode == ">" or mode == ">>":
             owith = "ab"
             if mode == ">":
@@ -839,7 +839,7 @@ def redirect_output(outfmt, errfmt, o_out=None, o_err=None):
 
     if errfmt:
         LOG.debug("Redirecting %s to %s", o_err, errfmt)
-        (mode, arg) = errfmt.split(" ", 1)
+        mode, arg = errfmt.split(" ", 1)
         if mode == ">" or mode == ">>":
             owith = "ab"
             if mode == ">":
@@ -952,7 +952,7 @@ def del_dir(path):
 # 'meta-data' entries
 def read_optional_seed(fill, base="", ext="", timeout=5):
     try:
-        (md, ud, vd) = read_seeded(base, ext, timeout)
+        md, ud, vd = read_seeded(base, ext, timeout)
         fill["user-data"] = ud
         fill["vendor-data"] = vd
         fill["meta-data"] = md
@@ -1526,7 +1526,7 @@ def find_devs_with(
     cmd = blk_id_cmd + options
     # See man blkid for why 2 is added
     try:
-        (out, _err) = subp.subp(cmd, rcs=[0, 2])
+        out, _err = subp.subp(cmd, rcs=[0, 2])
     except subp.ProcessExecutionError as e:
         if e.errno == ENOENT:
             # blkid not found...
@@ -1914,7 +1914,7 @@ def mounts():
             # FreeBSD: /dev/vtbd0p2 on / (ufs, local, journaled soft-updates)
             try:
                 if method == "proc":
-                    (dev, mp, fstype, opts, _freq, _passno) = mpline.split()
+                    dev, mp, fstype, opts, _freq, _passno = mpline.split()
                 else:
                     m = re.search(mountre, mpline)
                     dev = m.group(1)
@@ -2421,7 +2421,7 @@ def is_container():
         lines = load_file("/proc/self/status").splitlines()
         for line in lines:
             if line.startswith("VxID:"):
-                (_key, val) = line.strip().split(":", 1)
+                _key, val = line.strip().split(":", 1)
                 if val != "0":
                     return True
     except (IOError, OSError):
@@ -2459,7 +2459,7 @@ def get_proc_env(pid, encoding="utf-8", errors="replace"):
     for tok in contents.split(null):
         if not tok:
             continue
-        (name, val) = tok.split(equal, 1)
+        name, val = tok.split(equal, 1)
         if name:
             env[name] = val
     return env
@@ -2469,7 +2469,7 @@ def keyval_str_to_dict(kvstring):
     ret = {}
     for tok in kvstring.split():
         try:
-            (key, val) = tok.split("=", 1)
+            key, val = tok.split("=", 1)
         except ValueError:
             key = tok
             val = True
@@ -2606,7 +2606,7 @@ def find_freebsd_part(fs):
         return splitted[2]
     elif splitted[2] in ["label", "gpt", "ufs"]:
         target_label = fs[5:]
-        (part, _err) = subp.subp(["glabel", "status", "-s"])
+        part, _err = subp.subp(["glabel", "status", "-s"])
         for labels in part.split("\n"):
             items = labels.split()
             if len(items) > 0 and items[0] == target_label:
@@ -2628,10 +2628,10 @@ def get_path_dev_freebsd(path, mnt_list):
 
 
 def get_freebsd_devpth(path):
-    (result, err) = subp.subp(["mount", "-p", path], rcs=[0, 1])
+    result, err = subp.subp(["mount", "-p", path], rcs=[0, 1])
     if len(err):
         # find a path if the input is not a mounting point
-        (mnt_list, err) = subp.subp(["mount", "-p"])
+        mnt_list, err = subp.subp(["mount", "-p"])
         path_found = get_path_dev_freebsd(path, mnt_list)
         if path_found is None:
             return None
@@ -2647,7 +2647,7 @@ def get_device_info_from_zpool(zpool):
         LOG.debug("Cannot get zpool info, no /dev/zfs")
         return None
     try:
-        (zpoolstatus, err) = subp.subp(["zpool", "status", zpool])
+        zpoolstatus, err = subp.subp(["zpool", "status", zpool])
     except subp.ProcessExecutionError as err:
         LOG.warning("Unable to get zpool status of %s: %s", zpool, err)
         return None
@@ -2664,7 +2664,7 @@ def get_device_info_from_zpool(zpool):
 def parse_mount(path, get_mnt_opts=False):
     """Return the mount information for PATH given the lines ``mount(1)``
     This function is compatible with ``util.parse_mount_info()``"""
-    (mountoutput, _err) = subp.subp(["mount"])
+    mountoutput, _err = subp.subp(["mount"])
 
     # there are 2 types of mount outputs we have to parse therefore
     # the regex is a bit complex. to better understand this regex see:
@@ -2965,7 +2965,7 @@ def get_installed_packages():
     pkgs_inst = set()
     for line in out.stdout.splitlines():
         try:
-            (state, pkg, _) = line.split(None, 2)
+            state, pkg, _ = line.split(None, 2)
         except ValueError:
             continue
         if state.startswith(("hi", "ii")):

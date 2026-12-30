@@ -41,18 +41,14 @@ meta: MetaSchema = {
     "description": MODULE_DESCRIPTION,
     "distros": [ALL_DISTROS],
     "frequency": frequency,
-    "examples": [
-        dedent(
-            """\
+    "examples": [dedent("""\
             final_message: |
               cloud-init has finished
               version: $version
               timestamp: $timestamp
               datasource: $datasource
               uptime: $uptime
-            """
-        )
-    ],
+            """)],
     "activate_by_schema_keys": [],
 }
 

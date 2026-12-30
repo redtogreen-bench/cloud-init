@@ -1,6 +1,6 @@
 # This file is part of cloud-init. See LICENSE file for license information.
 
-""" Tests for cc_apt_configure module """
+"""Tests for cc_apt_configure module"""
 
 import re
 from pathlib import Path
@@ -289,14 +289,12 @@ class TestAptConfigure:
         Path(sources_file).parent.mkdir(parents=True, exist_ok=True)
         sources_file.write("content")
 
-        cfg = {
-            "sources_list": """\
+        cfg = {"sources_list": """\
 Types: deb
 URIs: {{mirror}}
 Suites: {{codename}} {{codename}}-updates {{codename}}-backports
 Components: main restricted universe multiverse
-Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg"""
-        }
+Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg"""}
         cc_apt_configure.generate_sources_list(cfg, "noble", {}, cloud)
         assert not sources_file.exists()
         assert deb822_sources_file.exists()

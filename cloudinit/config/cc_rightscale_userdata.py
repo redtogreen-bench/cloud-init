@@ -101,7 +101,7 @@ def handle(name: str, cfg: Config, cloud: Cloud, args: list) -> None:
     # Instead of a late module that acts like a user data handler?
     scripts_d = cloud.get_ipath_cur("scripts")
     urls = mdict[MY_HOOKNAME]
-    for (i, url) in enumerate(urls):
+    for i, url in enumerate(urls):
         fname = os.path.join(scripts_d, "rightscale-%02i" % (i))
         try:
             resp = uhelp.readurl(url)

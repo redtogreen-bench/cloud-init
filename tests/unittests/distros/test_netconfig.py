@@ -319,11 +319,11 @@ class TestNetCfgDistroBase(FilesystemMockingTestCase):
         b1 = dict(SysConf(blob1.strip().splitlines()))
         b2 = dict(SysConf(blob2.strip().splitlines()))
         self.assertEqual(b1, b2)
-        for (k, v) in b1.items():
+        for k, v in b1.items():
             self.assertIn(k, b2)
-        for (k, v) in b2.items():
+        for k, v in b2.items():
             self.assertIn(k, b1)
-        for (k, v) in b1.items():
+        for k, v in b1.items():
             self.assertEqual(v, b2[k])
 
 
@@ -715,8 +715,7 @@ class TestNetCfgDistroRedhat(TestNetCfgDistroBase):
 
     def test_apply_network_config_rh(self):
         expected_cfgs = {
-            self.ifcfg_path("eth0"): dedent(
-                """\
+            self.ifcfg_path("eth0"): dedent("""\
                 BOOTPROTO=none
                 DEFROUTE=yes
                 DEVICE=eth0
@@ -727,23 +726,18 @@ class TestNetCfgDistroRedhat(TestNetCfgDistroBase):
                 ONBOOT=yes
                 TYPE=Ethernet
                 USERCTL=no
-                """
-            ),
-            self.ifcfg_path("eth1"): dedent(
-                """\
+                """),
+            self.ifcfg_path("eth1"): dedent("""\
                 BOOTPROTO=dhcp
                 DEVICE=eth1
                 NM_CONTROLLED=no
                 ONBOOT=yes
                 TYPE=Ethernet
                 USERCTL=no
-                """
-            ),
-            self.control_path(): dedent(
-                """\
+                """),
+            self.control_path(): dedent("""\
                 NETWORKING=yes
-                """
-            ),
+                """),
         }
         # rh_distro.apply_network_config(V1_NET_CFG, False)
         self._apply_and_verify(
@@ -754,8 +748,7 @@ class TestNetCfgDistroRedhat(TestNetCfgDistroBase):
 
     def test_apply_network_config_ipv6_rh(self):
         expected_cfgs = {
-            self.ifcfg_path("eth0"): dedent(
-                """\
+            self.ifcfg_path("eth0"): dedent("""\
                 BOOTPROTO=none
                 DEFROUTE=yes
                 DEVICE=eth0
@@ -768,25 +761,20 @@ class TestNetCfgDistroRedhat(TestNetCfgDistroBase):
                 ONBOOT=yes
                 TYPE=Ethernet
                 USERCTL=no
-                """
-            ),
-            self.ifcfg_path("eth1"): dedent(
-                """\
+                """),
+            self.ifcfg_path("eth1"): dedent("""\
                 BOOTPROTO=dhcp
                 DEVICE=eth1
                 NM_CONTROLLED=no
                 ONBOOT=yes
                 TYPE=Ethernet
                 USERCTL=no
-                """
-            ),
-            self.control_path(): dedent(
-                """\
+                """),
+            self.control_path(): dedent("""\
                 NETWORKING=yes
                 NETWORKING_IPV6=yes
                 IPV6_AUTOCONF=no
-                """
-            ),
+                """),
         }
         # rh_distro.apply_network_config(V1_NET_CFG_IPV6, False)
         self._apply_and_verify(
@@ -814,8 +802,7 @@ class TestNetCfgDistroRedhat(TestNetCfgDistroBase):
             },
         }
         expected_cfgs = {
-            self.ifcfg_path("eth0"): dedent(
-                """\
+            self.ifcfg_path("eth0"): dedent("""\
                 BOOTPROTO=none
                 DEVICE=eth0
                 HWADDR=00:16:3e:60:7c:df
@@ -825,10 +812,8 @@ class TestNetCfgDistroRedhat(TestNetCfgDistroBase):
                 ONBOOT=yes
                 TYPE=Ethernet
                 USERCTL=no
-                """
-            ),
-            self.ifcfg_path("infra0"): dedent(
-                """\
+                """),
+            self.ifcfg_path("infra0"): dedent("""\
                 BOOTPROTO=none
                 DEVICE=infra0
                 IPADDR=10.0.1.2
@@ -838,13 +823,10 @@ class TestNetCfgDistroRedhat(TestNetCfgDistroBase):
                 PHYSDEV=eth0
                 USERCTL=no
                 VLAN=yes
-                """
-            ),
-            self.control_path(): dedent(
-                """\
+                """),
+            self.control_path(): dedent("""\
                 NETWORKING=yes
-                """
-            ),
+                """),
         }
         self._apply_and_verify(
             self.distro.apply_network_config, cfg, expected_cfgs=expected_cfgs
@@ -863,8 +845,7 @@ class TestNetCfgDistroRedhat(TestNetCfgDistroBase):
             },
         }
         expected_cfgs = {
-            self.ifcfg_path("eth0"): dedent(
-                """\
+            self.ifcfg_path("eth0"): dedent("""\
                 BOOTPROTO=none
                 DEVICE=eth0
                 IPADDR=192.10.1.2
@@ -873,10 +854,8 @@ class TestNetCfgDistroRedhat(TestNetCfgDistroBase):
                 ONBOOT=yes
                 TYPE=Ethernet
                 USERCTL=no
-                """
-            ),
-            self.ifcfg_path("eth0.1001"): dedent(
-                """\
+                """),
+            self.ifcfg_path("eth0.1001"): dedent("""\
                 BOOTPROTO=none
                 DEVICE=eth0.1001
                 IPADDR=10.0.1.2
@@ -886,13 +865,10 @@ class TestNetCfgDistroRedhat(TestNetCfgDistroBase):
                 PHYSDEV=eth0
                 USERCTL=no
                 VLAN=yes
-                """
-            ),
-            self.control_path(): dedent(
-                """\
+                """),
+            self.control_path(): dedent("""\
                 NETWORKING=yes
-                """
-            ),
+                """),
         }
         self._apply_and_verify(
             self.distro.apply_network_config, cfg, expected_cfgs=expected_cfgs
@@ -927,20 +903,16 @@ class TestNetCfgDistroOpensuse(TestNetCfgDistroBase):
     def test_apply_network_config_opensuse(self):
         """Opensuse uses apply_network_config and renders sysconfig"""
         expected_cfgs = {
-            self.ifcfg_path("eth0"): dedent(
-                """\
+            self.ifcfg_path("eth0"): dedent("""\
                 BOOTPROTO=static
                 IPADDR=192.168.1.5
                 NETMASK=255.255.255.0
                 STARTMODE=auto
-                """
-            ),
-            self.ifcfg_path("eth1"): dedent(
-                """\
+                """),
+            self.ifcfg_path("eth1"): dedent("""\
                 BOOTPROTO=dhcp4
                 STARTMODE=auto
-                """
-            ),
+                """),
         }
         self._apply_and_verify(
             self.distro.apply_network_config,
@@ -951,19 +923,15 @@ class TestNetCfgDistroOpensuse(TestNetCfgDistroBase):
     def test_apply_network_config_ipv6_opensuse(self):
         """Opensuse uses apply_network_config and renders sysconfig w/ipv6"""
         expected_cfgs = {
-            self.ifcfg_path("eth0"): dedent(
-                """\
+            self.ifcfg_path("eth0"): dedent("""\
                 BOOTPROTO=static
                 IPADDR6=2607:f0d0:1002:0011::2/64
                 STARTMODE=auto
-            """
-            ),
-            self.ifcfg_path("eth1"): dedent(
-                """\
+            """),
+            self.ifcfg_path("eth1"): dedent("""\
                 BOOTPROTO=dhcp4
                 STARTMODE=auto
-            """
-            ),
+            """),
         }
         self._apply_and_verify(
             self.distro.apply_network_config,
@@ -1020,26 +988,22 @@ class TestNetCfgDistroArch(TestNetCfgDistroBase):
         # still being used in absence of netplan, not the correctness of the
         # rendered netctl config.
         expected_cfgs = {
-            self.netctl_path("eth0"): dedent(
-                """\
+            self.netctl_path("eth0"): dedent("""\
                 Address=192.168.1.5/255.255.255.0
                 Connection=ethernet
                 DNS=()
                 Gateway=192.168.1.254
                 IP=static
                 Interface=eth0
-                """
-            ),
-            self.netctl_path("eth1"): dedent(
-                """\
+                """),
+            self.netctl_path("eth1"): dedent("""\
                 Address=None/None
                 Connection=ethernet
                 DNS=()
                 Gateway=
                 IP=dhcp
                 Interface=eth1
-                """
-            ),
+                """),
         }
 
         self._apply_and_verify(
@@ -1051,8 +1015,7 @@ class TestNetCfgDistroArch(TestNetCfgDistroBase):
 
     def test_apply_network_config_v1_with_netplan(self):
         expected_cfgs = {
-            self.netplan_path(): dedent(
-                """\
+            self.netplan_path(): dedent("""\
                 # generated by cloud-init
                 network:
                     version: 2
@@ -1065,8 +1028,7 @@ class TestNetCfgDistroArch(TestNetCfgDistroBase):
                                 via: 192.168.1.254
                         eth1:
                             dhcp4: true
-                """
-            ),
+                """),
         }
 
         with mock.patch(
@@ -1125,8 +1087,7 @@ class TestNetCfgDistroPhoton(TestNetCfgDistroBase):
         return "/etc/systemd/network/10-cloud-init-%s.network" % ifname
 
     def net_cfg_1(self, ifname):
-        ret = (
-            """\
+        ret = """\
         [Match]
         Name=%s
         [Network]
@@ -1134,20 +1095,15 @@ class TestNetCfgDistroPhoton(TestNetCfgDistroBase):
         [Address]
         Address=192.168.1.5/24
         [Route]
-        Gateway=192.168.1.254"""
-            % ifname
-        )
+        Gateway=192.168.1.254""" % ifname
         return ret
 
     def net_cfg_2(self, ifname):
-        ret = (
-            """\
+        ret = """\
         [Match]
         Name=%s
         [Network]
-        DHCP=ipv4"""
-            % ifname
-        )
+        DHCP=ipv4""" % ifname
         return ret
 
     def test_photon_network_config_v1(self):
@@ -1250,8 +1206,7 @@ class TestNetCfgDistroMariner(TestNetCfgDistroBase):
         return "/etc/systemd/network/10-cloud-init-%s.network" % ifname
 
     def net_cfg_1(self, ifname):
-        ret = (
-            """\
+        ret = """\
         [Match]
         Name=%s
         [Network]
@@ -1259,20 +1214,15 @@ class TestNetCfgDistroMariner(TestNetCfgDistroBase):
         [Address]
         Address=192.168.1.5/24
         [Route]
-        Gateway=192.168.1.254"""
-            % ifname
-        )
+        Gateway=192.168.1.254""" % ifname
         return ret
 
     def net_cfg_2(self, ifname):
-        ret = (
-            """\
+        ret = """\
         [Match]
         Name=%s
         [Network]
-        DHCP=ipv4"""
-            % ifname
-        )
+        DHCP=ipv4""" % ifname
         return ret
 
     def test_mariner_network_config_v1(self):

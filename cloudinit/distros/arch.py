@@ -85,7 +85,7 @@ class Distro(distros.Distro):
     def _enable_interface(self, device_name):
         cmd = ["netctl", "reenable", device_name]
         try:
-            (_out, err) = subp.subp(cmd)
+            _out, err = subp.subp(cmd)
             if len(err):
                 LOG.warning(
                     "Running %s resulted in stderr output: %s", cmd, err
@@ -101,7 +101,7 @@ class Distro(distros.Distro):
             cmd,
         )
         try:
-            (_out, err) = subp.subp(cmd)
+            _out, err = subp.subp(cmd)
             if len(err):
                 LOG.warning(
                     "Running %s resulted in stderr output: %s", cmd, err
@@ -216,7 +216,7 @@ def _render_network(
     resolv_conf = subp.target_path(target, resolv_conf)
     conf_dir = subp.target_path(target, conf_dir)
 
-    for (dev, info) in entries.items():
+    for dev, info in entries.items():
         if dev == "lo":
             # no configuration should be rendered for 'lo'
             continue

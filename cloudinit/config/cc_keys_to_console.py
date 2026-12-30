@@ -41,27 +41,21 @@ meta: MetaSchema = {
     ),
     "distros": distros,
     "examples": [
-        dedent(
-            """\
+        dedent("""\
             # Do not print any SSH keys to system console
             ssh:
               emit_keys_to_console: false
-            """
-        ),
-        dedent(
-            """\
+            """),
+        dedent("""\
             # Do not print certain ssh key types to console
             ssh_key_console_blacklist: [rsa]
-            """
-        ),
-        dedent(
-            """\
+            """),
+        dedent("""\
             # Do not print specific ssh key fingerprints to console
             ssh_fp_console_blacklist:
             - E25451E0221B5773DEBFF178ECDACB160995AA89
             - FE76292D55E8B28EE6DB2B34B2D8A784F8C0AAB0
-            """
-        ),
+            """),
     ],
     "frequency": PER_INSTANCE,
     "activate_by_schema_keys": [],
@@ -104,7 +98,7 @@ def handle(name: str, cfg: Config, cloud: Cloud, args: list) -> None:
 
     try:
         cmd = [helper_path, ",".join(fp_blacklist), ",".join(key_blacklist)]
-        (stdout, _stderr) = subp.subp(cmd)
+        stdout, _stderr = subp.subp(cmd)
         util.multi_log("%s\n" % (stdout.strip()), stderr=False, console=True)
     except Exception:
         LOG.warning("Writing keys to the system console failed!")

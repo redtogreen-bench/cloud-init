@@ -1193,8 +1193,7 @@ class TestSchemaDocMarkdown:
             "properties": {
                 "p1": {
                     "type": "string",
-                    "description": dedent(
-                        """\
+                    "description": dedent("""\
                         This item
                         has the
                         following options:
@@ -1204,8 +1203,7 @@ class TestSchemaDocMarkdown:
                           - option3
 
                         The default value is
-                        option1"""
-                    ),
+                        option1"""),
                 }
             }
         }
@@ -1603,16 +1601,13 @@ class TestAnnotatedCloudconfigFile:
 
     def test_annotated_cloudconfig_file_schema_annotates_and_adds_footer(self):
         """With schema_errors, error lines are annotated and a footer added."""
-        content = dedent(
-            """\
+        content = dedent("""\
             #cloud-config
             # comment
             ntp:
               pools: [-99, 75]
-            """
-        )
-        expected = dedent(
-            """\
+            """)
+        expected = dedent("""\
             #cloud-config
             # comment
             ntp:		# E1
@@ -1623,8 +1618,7 @@ class TestAnnotatedCloudconfigFile:
             # E2: -99 is not a string
             # E3: 75 is not a string
 
-            """
-        )
+            """)
         parsed_config, schemamarks = load_with_marks(content[13:])
         schema_errors = [
             SchemaProblem("ntp", "Some type error"),
@@ -1640,24 +1634,20 @@ class TestAnnotatedCloudconfigFile:
 
     def test_annotated_cloudconfig_file_annotates_separate_line_items(self):
         """Errors are annotated for lists with items on separate lines."""
-        content = dedent(
-            """\
+        content = dedent("""\
             #cloud-config
             # comment
             ntp:
               pools:
                 - -99
                 - 75
-            """
-        )
-        expected = dedent(
-            """\
+            """)
+        expected = dedent("""\
             ntp:
               pools:
                 - -99		# E1
                 - 75		# E2
-            """
-        )
+            """)
         parsed_config, schemamarks = load_with_marks(content[13:])
         schema_errors = [
             SchemaProblem("ntp.pools.0", "-99 is not a string"),
@@ -1672,15 +1662,13 @@ class TestAnnotatedCloudconfigFile:
 
     @skipUnlessJsonSchema()
     def test_annotated_invalid_top_level_key(self, tmp_path: Path, capsys):
-        expected_err = dedent(
-            """\
+        expected_err = dedent("""\
             #cloud-config
             invalid_key: value		# E1
 
             # Errors: -------------
             # E1: Additional properties are not allowed ('invalid_key' was unexpected)
-            """  # noqa: E501
-        )
+            """)  # noqa: E501
         config_file = tmp_path / "my.yaml"
         config_file.write_text("#cloud-config\ninvalid_key: value\n")
         with pytest.raises(
@@ -1878,8 +1866,7 @@ class TestMain:
                 " Nothing to validate."
             )
 
-        expected = dedent(
-            f"""\
+        expected = dedent(f"""\
         Found cloud-config data types: {data_types}
 
         1. user-data at {expected_paths["ud_key"]}:
@@ -1893,8 +1880,7 @@ class TestMain:
 
         4. network-config at {expected_paths['net_key']}:
           Valid schema network-config
-        """
-        )
+        """)
         myargs = ["mycmd", "--system"]
         with mock.patch("sys.argv", myargs):
             main()
@@ -1966,8 +1952,7 @@ class TestMain:
 
         net_output = net_output.format(network_file=network_file)
         data_types = "user-data, vendor-data, vendor2-data, network-config"
-        expected = dedent(
-            f"""\
+        expected = dedent(f"""\
         Found cloud-config data types: {data_types}
 
         1. user-data at {cloud_config_file}:
@@ -1981,8 +1966,7 @@ class TestMain:
 
         4. network-config at {network_file}:
         {net_output}
-        """
-        )
+        """)
         assert expected == out
 
     @mock.patch(M_PATH + "os.getuid", return_value=1000)
@@ -2208,7 +2192,7 @@ class TestStrictMetaschema:
     @skipUnlessJsonSchema()
     def test_modules(self):
         """Validate all modules with a stricter metaschema"""
-        (validator, _) = get_jsonschema_validator()
+        validator, _ = get_jsonschema_validator()
         for name, value in get_schemas().items():
             if value:
                 validate_cloudconfig_metaschema(validator, value)
@@ -2222,7 +2206,7 @@ class TestStrictMetaschema:
         item should be 'items' and is therefore interpreted as an additional
         property which is invalid with a strict metaschema
         """
-        (validator, _) = get_jsonschema_validator()
+        validator, _ = get_jsonschema_validator()
         schema = {
             "type": "array",
             "item": {
@@ -2342,14 +2326,10 @@ class TestHandleSchemaArgs:
         read_cfg_paths.side_effect = [failure, paths]
         user_data_fn = tmpdir.join("user-data")
         with open(user_data_fn, "w") as f:
-            f.write(
-                dedent(
-                    """\
+            f.write(dedent("""\
                     #cloud-config
                     packages: [sl]
-                    """
-                )
-            )
+                    """))
         args = self.Args(
             config_file=str(user_data_fn),
             schema_type="cloud-config",
@@ -2368,8 +2348,7 @@ class TestHandleSchemaArgs:
         [
             (
                 True,
-                dedent(
-                    """\
+                dedent("""\
                     #cloud-config
                     packages:
                     - htop
@@ -2383,13 +2362,11 @@ class TestHandleSchemaArgs:
                     # D3: Default: ``false``. Deprecated in version 22.2. Use ``package_reboot_if_required`` instead.
 
                     Valid schema {cfg_file}
-                    """  # noqa: E501
-                ),
+                    """),  # noqa: E501
             ),
             (
                 False,
-                dedent(
-                    """\
+                dedent("""\
                     Cloud config schema deprecations: \
 apt_reboot_if_required: Default: ``false``. Deprecated in version 22.2.\
  Use ``package_reboot_if_required`` instead., apt_update: Default: \
@@ -2397,8 +2374,7 @@ apt_reboot_if_required: Default: ``false``. Deprecated in version 22.2.\
  apt_upgrade: Default: ``false``. Deprecated in version 22.2. Use \
 ``package_upgrade`` instead.\
                     Valid schema {cfg_file}
-                    """  # noqa: E501
-                ),
+                    """),  # noqa: E501
             ),
         ],
     )
@@ -2417,18 +2393,14 @@ apt_reboot_if_required: Default: ``false``. Deprecated in version 22.2.\
         read_cfg_paths.return_value = paths
         user_data_fn = tmpdir.join("user-data")
         with open(user_data_fn, "w") as f:
-            f.write(
-                dedent(
-                    """\
+            f.write(dedent("""\
                     #cloud-config
                     packages:
                     - htop
                     apt_update: true
                     apt_upgrade: true
                     apt_reboot_if_required: true
-                    """
-                )
-            )
+                    """))
         args = self.Args(
             config_file=str(user_data_fn),
             schema_type="cloud-config",
@@ -2452,8 +2424,7 @@ apt_reboot_if_required: Default: ``false``. Deprecated in version 22.2.\
             pytest.param(
                 0,
                 True,
-                dedent(
-                    """\
+                dedent("""\
                     #cloud-config
                     hostname: 123		# E1
 
@@ -2461,8 +2432,7 @@ apt_reboot_if_required: Default: ``false``. Deprecated in version 22.2.\
                     # E1: 123 is not of type 'string'
 
 
-                    """  # noqa: E501
-                ),
+                    """),  # noqa: E501
                 """Error: Invalid schema: user-data\n\n""",
                 pytest.raises(SystemExit),
                 id="root_annotate_errors_with_exception",
@@ -2470,19 +2440,15 @@ apt_reboot_if_required: Default: ``false``. Deprecated in version 22.2.\
             pytest.param(
                 0,
                 False,
-                dedent(
-                    """\
+                dedent("""\
                     Invalid user-data {cfg_file}
-                    """  # noqa: E501
-                ),
-                dedent(
-                    """\
+                    """),  # noqa: E501
+                dedent("""\
                     Error: Cloud config schema errors: hostname: 123 is not of type 'string'
 
                     Error: Invalid schema: user-data
 
-                    """  # noqa: E501
-                ),
+                    """),  # noqa: E501
                 pytest.raises(SystemExit),
                 id="root_no_annotate_exception_with_unique_errors",
             ),
@@ -2515,15 +2481,11 @@ apt_reboot_if_required: Default: ``false``. Deprecated in version 22.2.\
         with open(id_path, "w") as f:
             f.write(json.dumps({"ds": {"asdf": 123}}))
         with open(user_data_fn, "w") as f:
-            f.write(
-                dedent(
-                    """\
+            f.write(dedent("""\
                     ## template: jinja
                     #cloud-config
                     hostname: {{ ds.asdf }}
-                    """
-                )
-            )
+                    """))
         args = self.Args(
             config_file=str(user_data_fn),
             schema_type="cloud-config",
@@ -2552,20 +2514,16 @@ apt_reboot_if_required: Default: ``false``. Deprecated in version 22.2.\
             pytest.param(
                 0,
                 False,
-                dedent(
-                    """\
+                dedent("""\
                     Invalid user-data {cfg_file}
-                    """  # noqa: E501
-                ),
-                dedent(
-                    """\
+                    """),  # noqa: E501
+                dedent("""\
                     Error: Cloud config schema errors: format-l1.c1: Unrecognized user-data header in {cfg_file}: "#bogus-config".
                     Expected first line to be one of: #!, ## template: jinja, #cloud-boothook, #cloud-config, #cloud-config-archive, #cloud-config-jsonp, #include, #include-once, #part-handler
 
                     Error: Invalid schema: user-data
 
-                    """  # noqa: E501
-                ),
+                    """),  # noqa: E501
                 pytest.raises(SystemExit),
                 id="root_no_annotate_exception_with_unique_errors",
             ),
@@ -2596,14 +2554,10 @@ apt_reboot_if_required: Default: ``false``. Deprecated in version 22.2.\
         else:
             id_path = paths.get_runpath("instance_data")
         with open(user_data_fn, "w") as f:
-            f.write(
-                dedent(
-                    """\
+            f.write(dedent("""\
                     #bogus-config
                     hostname: notgonnamakeit
-                    """
-                )
-            )
+                    """))
         args = self.Args(
             config_file=str(user_data_fn),
             schema_type=None,

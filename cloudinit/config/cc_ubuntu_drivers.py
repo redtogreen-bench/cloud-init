@@ -31,21 +31,15 @@ meta: MetaSchema = {
     "id": "cc_ubuntu_drivers",
     "name": "Ubuntu Drivers",
     "title": "Interact with third party drivers in Ubuntu.",
-    "description": dedent(
-        """\
+    "description": dedent("""\
         This module interacts with the 'ubuntu-drivers' command to install
-        third party driver packages."""
-    ),
+        third party driver packages."""),
     "distros": distros,
-    "examples": [
-        dedent(
-            """\
+    "examples": [dedent("""\
         drivers:
           nvidia:
             license-accepted: true
-        """
-        )
-    ],
+        """)],
     "frequency": PER_INSTANCE,
     "activate_by_schema_keys": ["drivers"],
 }

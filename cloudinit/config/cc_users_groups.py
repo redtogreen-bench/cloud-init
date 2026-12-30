@@ -81,26 +81,21 @@ meta: MetaSchema = {
     "description": MODULE_DESCRIPTION,
     "distros": ["all"],
     "examples": [
-        dedent(
-            """\
+        dedent("""\
         # Add the ``default_user`` from /etc/cloud/cloud.cfg.
         # This is also the default behavior of cloud-init when no `users` key
         # is provided.
         users:
         - default
-        """
-        ),
-        dedent(
-            """\
+        """),
+        dedent("""\
         # Add the 'admingroup' with members 'root' and 'sys' and an empty
         # group cloud-users.
         groups:
         - admingroup: [root,sys]
         - cloud-users
-        """
-        ),
-        dedent(
-            """\
+        """),
+        dedent("""\
         # Skip creation of the <default> user and only create newsuper.
         # Password-based login is rejected, but the github user TheRealFalcon
         # and the launchpad user falcojr can SSH as newsuper. The default
@@ -115,10 +110,8 @@ meta: MetaSchema = {
           ssh_import_id:
             - lp:falcojr
             - gh:TheRealFalcon
-        """
-        ),
-        dedent(
-            """\
+        """),
+        dedent("""\
         # Skip creation of the <default> user and only create newsuper.
         # Password-based login is rejected, but the github user TheRealFalcon
         # and the launchpad user falcojr can SSH as newsuper. doas/opendoas
@@ -135,10 +128,8 @@ meta: MetaSchema = {
           ssh_import_id:
             - lp:falcojr
             - gh:TheRealFalcon
-        """
-        ),
-        dedent(
-            """\
+        """),
+        dedent("""\
         # On a system with SELinux enabled, add youruser and set the
         # SELinux user to 'staff_u'. When omitted on SELinux, the system will
         # select the configured default SELinux user.
@@ -146,10 +137,8 @@ meta: MetaSchema = {
         - default
         - name: youruser
           selinux_user: staff_u
-        """
-        ),
-        dedent(
-            """\
+        """),
+        dedent("""\
         # To redirect a legacy username to the <default> user for a
         # distribution, ssh_redirect_user will accept an SSH connection and
         # emit a message telling the client to ssh as the <default> user.
@@ -158,10 +147,8 @@ meta: MetaSchema = {
         - default
         - name: nosshlogins
           ssh_redirect_user: true
-        """
-        ),
-        dedent(
-            """\
+        """),
+        dedent("""\
         # Override any ``default_user`` config in /etc/cloud/cloud.cfg with
         # supplemental config options.
         # This config will make the default user to mynewdefault and change
@@ -170,14 +157,11 @@ meta: MetaSchema = {
         user:
           name: mynewdefault
           sudo: null
-        """
-        ),
-        dedent(
-            """\
+        """),
+        dedent("""\
         # Avoid creating any ``default_user``.
         users: []
-        """
-        ),
+        """),
     ],
     "frequency": PER_INSTANCE,
     "activate_by_schema_keys": [],
@@ -193,14 +177,14 @@ NEED_HOME = ("ssh_authorized_keys", "ssh_import_id", "ssh_redirect_user")
 
 
 def handle(name: str, cfg: Config, cloud: Cloud, args: list) -> None:
-    (users, groups) = ug_util.normalize_users_groups(cfg, cloud.distro)
-    (default_user, _user_config) = ug_util.extract_default(users)
+    users, groups = ug_util.normalize_users_groups(cfg, cloud.distro)
+    default_user, _user_config = ug_util.extract_default(users)
     cloud_keys = cloud.get_public_ssh_keys() or []
 
-    for (name, members) in groups.items():
+    for name, members in groups.items():
         cloud.distro.create_group(name, members)
 
-    for (user, config) in users.items():
+    for user, config in users.items():
 
         no_home = [key for key in NO_HOME if config.get(key)]
         need_home = [key for key in NEED_HOME if config.get(key)]

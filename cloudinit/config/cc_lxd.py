@@ -39,16 +39,13 @@ meta: MetaSchema = {
     "description": MODULE_DESCRIPTION,
     "distros": distros,
     "examples": [
-        dedent(
-            """\
+        dedent("""\
             # Simplest working directory backed LXD configuration
             lxd:
               init:
                 storage_backend: dir
-            """
-        ),
-        dedent(
-            """\
+            """),
+        dedent("""\
             # LXD init showcasing cloud-init's LXD config options
             lxd:
               init:
@@ -71,10 +68,8 @@ meta: MetaSchema = {
                 ipv6_netmask: 64
                 ipv6_nat: true
                 domain: lxd
-            """
-        ),
-        dedent(
-            """\
+            """),
+        dedent("""\
             # For more complex non-iteractive LXD configuration of networks,
             # storage_pools, profiles, projects, clusters and core config,
             # `lxd:preseed` config will be passed as stdin to the command:
@@ -149,8 +144,7 @@ meta: MetaSchema = {
                     name: limited
 
 
-            """  # noqa: E501
-        ),
+            """),  # noqa: E501
     ],
     "frequency": PER_INSTANCE,
     "activate_by_schema_keys": ["lxd"],

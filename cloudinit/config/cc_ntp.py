@@ -237,8 +237,7 @@ meta: MetaSchema = {
     "id": "cc_ntp",
     "name": "NTP",
     "title": "enable and configure ntp",
-    "description": dedent(
-        """\
+    "description": dedent("""\
         Handle ntp configuration. If ntp is not installed on the system and
         ntp configuration is specified, ntp will be installed. If there is a
         default ntp config file in the image or one is present in the
@@ -246,20 +245,16 @@ meta: MetaSchema = {
         appended to the filename before any changes are made. A list of ntp
         pools and ntp servers can be provided under the ``ntp`` config key.
         If no ntp ``servers`` or ``pools`` are provided, 4 pools will be used
-        in the format ``{0-3}.{distro}.pool.ntp.org``."""
-    ),
+        in the format ``{0-3}.{distro}.pool.ntp.org``."""),
     "distros": distros,
     "examples": [
-        dedent(
-            """\
+        dedent("""\
         # Override ntp with chrony configuration on Ubuntu
         ntp:
           enabled: true
           ntp_client: chrony  # Uses cloud-init default chrony configuration
-        """
-        ),
-        dedent(
-            """\
+        """),
+        dedent("""\
         # Provide a custom ntp client configuration
         ntp:
           enabled: true
@@ -299,8 +294,7 @@ meta: MetaSchema = {
             - 192.168.23.0/32
           peers:
             - km001
-            - km002"""
-        ),
+            - km002"""),
     ],
     "frequency": PER_INSTANCE,
     "activate_by_schema_keys": ["ntp"],

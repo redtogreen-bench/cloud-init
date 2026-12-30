@@ -48,17 +48,14 @@ meta: MetaSchema = {
     "distros": [ALL_DISTROS],
     "frequency": PER_INSTANCE,
     "examples": [
-        dedent(
-            """\
+        dedent("""\
             rsyslog:
                 remotes:
                     maas: 192.168.1.1
                     juju: 10.0.4.1
                 service_reload_command: auto
-            """
-        ),
-        dedent(
-            """\
+            """),
+        dedent("""\
             rsyslog:
                 config_dir: /opt/etc/rsyslog.d
                 config_filename: 99-late-cloud-config.conf
@@ -72,18 +69,15 @@ meta: MetaSchema = {
                     maas: 192.168.1.1
                     juju: 10.0.4.1
                 service_reload_command: [your, syslog, restart, command]
-            """
-        ),
-        dedent(
-            """\
+            """),
+        dedent("""\
             # default (no) configuration with package installation on FreeBSD
             rsyslog:
                 config_dir: /usr/local/etc/rsyslog.d
                 check_exe: "rsyslogd"
                 packages: ["rsyslogd"]
                 install_rsyslog: True
-            """
-        ),
+            """),
     ],
     "activate_by_schema_keys": ["rsyslog"],
 }

@@ -269,8 +269,7 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin
         assert checked_files == [
             os.path.join(config.paths.run_dir, "status.json")
         ]
-        expected = dedent(
-            """\
+        expected = dedent("""\
             status: disabled
             extended_status: disabled
             boot_status_code: disabled-by-kernel-cmdline
@@ -278,8 +277,7 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin
             disabled for some reason
             errors: []
             recoverable_errors: {}
-        """
-        )
+        """)
         out, _err = capsys.readouterr()
         assert out == expected
 
@@ -362,8 +360,7 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin
                 None,
                 MyArgs(long=True, wait=False, format="tabular"),
                 0,
-                dedent(
-                    """\
+                dedent("""\
                     status: done
                     extended_status: done
                     boot_status_code: enabled-by-generator
@@ -373,8 +370,7 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin
 [dsmode=net]
                     errors: []
                     recoverable_errors: {}
-                    """
-                ),
+                    """),
                 id="returns_done_long",
             ),
             # Reports error when any stage has errors.
@@ -426,8 +422,7 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin
                 None,
                 MyArgs(long=True, wait=False, format="tabular"),
                 1,
-                dedent(
-                    """\
+                dedent("""\
                 status: error
                 extended_status: error
                 boot_status_code: enabled-by-kernel-cmdline
@@ -439,8 +434,7 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin
                 \t- error2
                 \t- error3
                 recoverable_errors: {}
-                """
-                ),
+                """),
                 id="on_errors_long",
             ),
             # Long format reports the stage in which we are running.
@@ -457,8 +451,7 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin
                 None,
                 MyArgs(long=True, wait=False, format="tabular"),
                 0,
-                dedent(
-                    """\
+                dedent("""\
                     status: running
                     extended_status: running
                     boot_status_code: enabled-by-kernel-cmdline
@@ -467,8 +460,7 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin
                     Running in stage: init
                     errors: []
                     recoverable_errors: {}
-                    """
-                ),
+                    """),
                 id="running_long_format",
             ),
             pytest.param(
@@ -484,8 +476,7 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin
                 None,
                 MyArgs(long=False, wait=False, format="yaml"),
                 0,
-                dedent(
-                    """\
+                dedent("""\
                    ---
                    boot_status_code: enabled-by-kernel-cmdline
                    datasource: ''
@@ -504,8 +495,7 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin
                    status: running
                    ...
 
-                   """
-                ),
+                   """),
                 id="running_yaml_format",
             ),
             pytest.param(

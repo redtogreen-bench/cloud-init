@@ -24,8 +24,7 @@ meta: MetaSchema = {
     "id": "cc_snap",
     "name": "Snap",
     "title": "Install, configure and manage snapd and snap packages",
-    "description": dedent(
-        """\
+    "description": dedent("""\
         This module provides a simple configuration namespace in cloud-init to
         both setup snapd and install snaps.
 
@@ -52,12 +51,10 @@ meta: MetaSchema = {
             best to create a snap seed directory and seed.yaml manifest in
             **/var/lib/snapd/seed/** which snapd automatically installs on
             startup.
-        """
-    ),
+        """),
     "distros": distros,
     "examples": [
-        dedent(
-            """\
+        dedent("""\
         snap:
             assertions:
               00: |
@@ -68,10 +65,8 @@ meta: MetaSchema = {
               00: snap create-user --sudoer --known <snap-user>@mydomain.com
               01: snap install canonical-livepatch
               02: canonical-livepatch enable <AUTH_TOKEN>
-    """
-        ),
-        dedent(
-            """\
+    """),
+        dedent("""\
         # Convenience: the snap command can be omitted when specifying commands
         # as a list and 'snap' will automatically be prepended.
         # The following commands are equivalent:
@@ -81,10 +76,8 @@ meta: MetaSchema = {
             01: ['snap', 'install', 'vlc']
             02: snap install vlc
             03: 'snap install vlc'
-    """
-        ),
-        dedent(
-            """\
+    """),
+        dedent("""\
         # You can use a list of commands
         snap:
           commands:
@@ -92,18 +85,15 @@ meta: MetaSchema = {
             - ['snap', 'install', 'vlc']
             - snap install vlc
             - 'snap install vlc'
-    """
-        ),
-        dedent(
-            """\
+    """),
+        dedent("""\
         # You can use a list of assertions
         snap:
           assertions:
             - signed_assertion_blob_here
             - |
               signed_assertion_blob_here
-    """
-        ),
+    """),
     ],
     "frequency": PER_INSTANCE,
     "activate_by_schema_keys": ["snap"],

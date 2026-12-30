@@ -125,9 +125,7 @@ meta: MetaSchema = {
     "description": MODULE_DESCRIPTION,
     "distros": [ALL_DISTROS],
     "frequency": PER_INSTANCE,
-    "examples": [
-        dedent(
-            """\
+    "examples": [dedent("""\
             ssh_keys:
               rsa_private: |
                 -----BEGIN RSA PRIVATE KEY-----
@@ -149,9 +147,7 @@ meta: MetaSchema = {
             ssh_publish_hostkeys:
               enabled: true
               blacklist: [rsa]
-            """  # noqa: E501
-        )
-    ],
+            """)],  # noqa: E501
     "activate_by_schema_keys": [],
 }
 
@@ -198,7 +194,7 @@ def handle(name: str, cfg: Config, cloud: Cloud, args: list) -> None:
     if "ssh_keys" in cfg:
         # if there are keys and/or certificates in cloud-config, use them
         cert_config = []
-        for (key, val) in cfg["ssh_keys"].items():
+        for key, val in cfg["ssh_keys"].items():
             if key not in CONFIG_KEY_TO_FILE:
                 if pattern_unsupported_config_keys.match(key):
                     reason = "unsupported"
@@ -325,8 +321,8 @@ def handle(name: str, cfg: Config, cloud: Cloud, args: list) -> None:
             util.logexc(LOG, "Publishing host keys failed!")
 
     try:
-        (users, _groups) = ug_util.normalize_users_groups(cfg, cloud.distro)
-        (user, _user_config) = ug_util.extract_default(users)
+        users, _groups = ug_util.normalize_users_groups(cfg, cloud.distro)
+        user, _user_config = ug_util.extract_default(users)
         disable_root = util.get_cfg_option_bool(cfg, "disable_root", True)
         disable_root_opts = util.get_cfg_option_str(
             cfg, "disable_root_opts", ssh_util.DISABLE_USER_OPTS

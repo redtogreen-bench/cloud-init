@@ -65,7 +65,7 @@ class TestMain(FilesystemMockingTestCase):
             reporter=None,
             subcommand="init",
         )
-        (_item1, item2) = wrap_and_call(
+        _item1, item2 = wrap_and_call(
             "cloudinit.cmd.main",
             {
                 "util.close_stdin": True,
@@ -134,7 +134,7 @@ class TestMain(FilesystemMockingTestCase):
             self.assertEqual(updated_cfg, cfg)
             self.assertIsNone(args)
 
-        (_item1, item2) = wrap_and_call(
+        _item1, item2 = wrap_and_call(
             "cloudinit.cmd.main",
             {
                 "util.close_stdin": True,

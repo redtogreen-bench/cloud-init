@@ -288,7 +288,7 @@ def readurl(
     for i in count() if infinite else range(manual_tries):
         req_args["headers"] = headers_cb(url)
         filtered_req_args = {}
-        for (k, v) in req_args.items():
+        for k, v in req_args.items():
             if k == "data":
                 continue
             if k == "headers" and headers_redact:

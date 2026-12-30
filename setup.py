@@ -193,7 +193,7 @@ elif os.path.isfile("/etc/system-release-cpe"):
         else:
             # String formatted CPE
             inc = 1
-        (cpe_vendor, cpe_product, cpe_version) = cpe_data[2 + inc : 5 + inc]
+        cpe_vendor, cpe_product, cpe_version = cpe_data[2 + inc : 5 + inc]
         if cpe_vendor == "amazon":
             USR_LIB_EXEC = "usr/libexec"
 

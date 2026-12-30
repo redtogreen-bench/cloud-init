@@ -36,8 +36,7 @@ meta: MetaSchema = {
     "description": MODULE_DESCRIPTION,
     "distros": distros,
     "examples": [
-        dedent(
-            """\
+        dedent("""\
         # By default: when ``preserve_hostname`` is not specified cloud-init
         # updates ``/etc/hostname`` per-boot based on the cloud provided
         # ``local-hostname`` setting. If you manually change ``/etc/hostname``
@@ -45,35 +44,26 @@ meta: MetaSchema = {
         #
         # This default cloud-init behavior is equivalent to this cloud-config:
         preserve_hostname: false
-        """
-        ),
-        dedent(
-            """\
+        """),
+        dedent("""\
         # Prevent cloud-init from updating the system hostname.
         preserve_hostname: true
-        """
-        ),
-        dedent(
-            """\
+        """),
+        dedent("""\
         # Prevent cloud-init from updating ``/etc/hostname``
         preserve_hostname: true
-        """
-        ),
-        dedent(
-            """\
+        """),
+        dedent("""\
         # Set hostname to "external.fqdn.me" instead of "myhost"
         fqdn: external.fqdn.me
         hostname: myhost
         prefer_fqdn_over_hostname: true
-        """
-        ),
-        dedent(
-            """\
+        """),
+        dedent("""\
         # Set hostname to "external" instead of "external.fqdn.me" when
         # cloud metadata provides the ``local-hostname``: "external.fqdn.me".
         prefer_fqdn_over_hostname: false
-        """
-        ),
+        """),
     ],
     "frequency": PER_ALWAYS,
     "activate_by_schema_keys": [],
@@ -106,7 +96,7 @@ def handle(name: str, cfg: Config, cloud: Cloud, args: list) -> None:
     if create_hostname_file is not None:
         cloud.distro.set_option("create_hostname_file", create_hostname_file)
 
-    (hostname, fqdn, is_default) = util.get_hostname_fqdn(cfg, cloud)
+    hostname, fqdn, is_default = util.get_hostname_fqdn(cfg, cloud)
     if is_default and hostname == "localhost":
         # https://github.com/systemd/systemd/commit/d39079fcaa05e23540d2b1f0270fa31c22a7e9f1
         LOG.debug("Hostname is localhost. Let other services handle this.")

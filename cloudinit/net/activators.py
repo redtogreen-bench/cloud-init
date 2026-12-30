@@ -20,7 +20,7 @@ class NoActivatorException(Exception):
 def _alter_interface(cmd, device_name) -> bool:
     LOG.debug("Attempting command %s for device %s", cmd, device_name)
     try:
-        (_out, err) = subp.subp(cmd)
+        _out, err = subp.subp(cmd)
         if len(err):
             LOG.warning("Running %s resulted in stderr output: %s", cmd, err)
         return True

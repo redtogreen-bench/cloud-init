@@ -74,8 +74,7 @@ swap file is created.
     value for the subsequent mount entry.
 """
 
-example = dedent(
-    """\
+example = dedent("""\
     # Mount ephemeral0 with "noexec" flag, /dev/sdc with mount_default_fields,
     # and /dev/xvdh with custom fs_passno "0" to avoid fsck on the mount.
     # Also provide an automatically sized swap with a max size of 10485760
@@ -89,8 +88,7 @@ example = dedent(
         filename: /my/swapfile
         size: auto
         maxsize: 10485760
-    """
-)
+    """)
 
 distros = ["all"]
 
@@ -102,15 +100,13 @@ meta: MetaSchema = {
     "distros": distros,
     "examples": [
         example,
-        dedent(
-            """\
+        dedent("""\
         # Create a 2 GB swap file at /swapfile using human-readable values
         swap:
             filename: /swapfile
             size: 2G
             maxsize: 2G
-        """
-        ),
+        """),
     ],
     "frequency": PER_INSTANCE,
     "activate_by_schema_keys": [],

@@ -364,8 +364,7 @@ class TestRenderJinjaPayload(CiTestCase):
             "## template: jinja\n#!/bin/sh\necho hi from {{ v1.hostname }}"
         )
         instance_data = {"v1": {"hostname": "foo"}, "instance-id": "iid"}
-        expected_log = dedent(
-            """\
+        expected_log = dedent("""\
             DEBUG: Converted jinja variables
             {
              "hostname": "foo",
@@ -375,8 +374,7 @@ class TestRenderJinjaPayload(CiTestCase):
               "hostname": "foo"
              }
             }
-            """
-        )
+            """)
         self.assertEqual(
             render_jinja_payload(
                 payload=payload,

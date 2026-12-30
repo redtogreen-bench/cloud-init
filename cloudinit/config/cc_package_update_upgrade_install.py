@@ -37,9 +37,7 @@ meta: MetaSchema = {
     "description": MODULE_DESCRIPTION,
     "distros": [ALL_DISTROS],
     "frequency": PER_INSTANCE,
-    "examples": [
-        dedent(
-            """\
+    "examples": [dedent("""\
             packages:
               - pwgen
               - pastebinit
@@ -53,9 +51,7 @@ meta: MetaSchema = {
             package_update: true
             package_upgrade: true
             package_reboot_if_required: true
-            """
-        )
-    ],
+            """)],
     "activate_by_schema_keys": [
         "apt_update",
         "package_update",

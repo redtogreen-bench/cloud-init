@@ -96,7 +96,7 @@ class TestSimpleRun(helpers.FilesystemMockingTestCase):
         )
 
         mods = Modules(initer)
-        (which_ran, failures) = mods.run_section("cloud_init_modules")
+        which_ran, failures = mods.run_section("cloud_init_modules")
         self.assertTrue(len(failures) == 0)
         self.assertTrue(os.path.exists("/etc/blah.ini"))
         self.assertIn("write_files", which_ran)
@@ -124,7 +124,7 @@ class TestSimpleRun(helpers.FilesystemMockingTestCase):
         )
 
         mods = Modules(initer)
-        (which_ran, failures) = mods.run_section("cloud_init_modules")
+        which_ran, failures = mods.run_section("cloud_init_modules")
         self.assertTrue(len(failures) == 0)
         self.assertIn(
             "Skipping modules 'spacewalk' because they are not verified on"
@@ -153,7 +153,7 @@ class TestSimpleRun(helpers.FilesystemMockingTestCase):
         )
 
         mods = Modules(initer)
-        (which_ran, failures) = mods.run_section("cloud_init_modules")
+        which_ran, failures = mods.run_section("cloud_init_modules")
         self.assertTrue(len(failures) == 0)
         self.assertIn("runcmd", which_ran)
         self.assertNotIn(
@@ -188,7 +188,7 @@ class TestSimpleRun(helpers.FilesystemMockingTestCase):
         )
 
         mods = Modules(initer)
-        (which_ran, failures) = mods.run_section("cloud_init_modules")
+        which_ran, failures = mods.run_section("cloud_init_modules")
         self.assertTrue(len(failures) == 0)
         self.assertIn("spacewalk", which_ran)
         self.assertIn(
@@ -222,6 +222,6 @@ class TestSimpleRun(helpers.FilesystemMockingTestCase):
         )
 
         mods = Modules(initer)
-        (which_ran, failures) = mods.run_section("cloud_init_modules")
+        which_ran, failures = mods.run_section("cloud_init_modules")
         self.assertTrue(len(failures) == 0)
         self.assertEqual([], which_ran)
