@@ -110,7 +110,7 @@ def _read_kenv(key: str) -> Optional[str]:
 
     try:
         cmd = ["kenv", "-q", kmap.freebsd]
-        (result, _err) = subp.subp(cmd)
+        result, _err = subp.subp(cmd)
         result = result.strip()
         LOG.debug("kenv returned '%s' for '%s'", result, kmap.freebsd)
         return result
@@ -127,7 +127,7 @@ def _call_dmidecode(key: str, dmidecode_path: str) -> Optional[str]:
     """
     try:
         cmd = [dmidecode_path, "--string", key]
-        (result, _err) = subp.subp(cmd)
+        result, _err = subp.subp(cmd)
         result = result.strip()
         LOG.debug("dmidecode returned '%s' for '%s'", result, key)
         if result.replace(".", "") == "":

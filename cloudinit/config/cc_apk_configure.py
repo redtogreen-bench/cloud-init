@@ -59,36 +59,29 @@ meta: MetaSchema = {
     "id": "cc_apk_configure",
     "name": "APK Configure",
     "title": "Configure apk repositories file",
-    "description": dedent(
-        """\
+    "description": dedent("""\
         This module handles configuration of the /etc/apk/repositories file.
 
         .. note::
           To ensure that apk configuration is valid yaml, any strings
           containing special characters, especially ``:`` should be quoted.
-    """
-    ),
+    """),
     "distros": distros,
     "examples": [
-        dedent(
-            """\
+        dedent("""\
         # Keep the existing /etc/apk/repositories file unaltered.
         apk_repos:
             preserve_repositories: true
-        """
-        ),
-        dedent(
-            """\
+        """),
+        dedent("""\
         # Create repositories file for Alpine v3.12 main and community
         # using default mirror site.
         apk_repos:
             alpine_repo:
                 community_enabled: true
                 version: 'v3.12'
-        """
-        ),
-        dedent(
-            """\
+        """),
+        dedent("""\
         # Create repositories file for Alpine Edge main, community, and
         # testing using a specified mirror site and also a local repo.
         apk_repos:
@@ -98,8 +91,7 @@ meta: MetaSchema = {
                 testing_enabled: true
                 version: 'edge'
             local_repo_base_url: 'https://my-local-server/local-alpine'
-        """
-        ),
+        """),
     ],
     "frequency": frequency,
     "activate_by_schema_keys": ["apk_repos"],

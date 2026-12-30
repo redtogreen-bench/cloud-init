@@ -54,8 +54,7 @@ meta: MetaSchema = {
     "distros": [ALL_DISTROS],
     "frequency": PER_INSTANCE,
     "examples": [
-        dedent(
-            """\
+        dedent("""\
             puppet:
                 install: true
                 version: "7.7.0"
@@ -93,16 +92,13 @@ meta: MetaSchema = {
                         pp_uuid: ED803750-E3C7-44F5-BB08-41A04433FE2E
                         pp_image_name: my_ami_image
                         pp_preshared_key: 342thbjkt82094y0uthhor289jnqthpc2290
-            """  # noqa: E501
-        ),
-        dedent(
-            """\
+            """),  # noqa: E501
+        dedent("""\
             puppet:
                 install_type: "packages"
                 package_name: "puppet"
                 exec: false
-            """
-        ),
+            """),
     ],
     "activate_by_schema_keys": ["puppet"],
 }

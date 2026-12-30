@@ -1,5 +1,6 @@
 # This file is part of cloud-init. See LICENSE file for license information.
 """schema.py: Set of module functions for processing cloud-config schema."""
+
 import argparse
 import json
 import logging
@@ -568,7 +569,7 @@ def validate_cloudconfig_schema(
     if schema is None:
         schema = get_schema(schema_type)
     try:
-        (cloudinitValidator, FormatChecker) = get_jsonschema_validator()
+        cloudinitValidator, FormatChecker = get_jsonschema_validator()
         if strict_metaschema:
             validate_cloudconfig_metaschema(
                 cloudinitValidator, schema, throw=False
@@ -1329,9 +1330,9 @@ def get_meta_doc(meta: MetaSchema, schema: Optional[dict] = None) -> str:
             LOG.warning("Unable to render property_doc due to invalid schema")
             meta_copy["property_doc"] = ""
     if not meta_copy.get("property_doc", ""):
-        meta_copy[
-            "property_doc"
-        ] = "      No schema definitions for this module"
+        meta_copy["property_doc"] = (
+            "      No schema definitions for this module"
+        )
     meta_copy["examples"] = textwrap.indent(_get_examples(meta), "      ")
     if not meta_copy["examples"]:
         meta_copy["examples"] = "         No examples for this module"
@@ -1368,7 +1369,7 @@ def load_doc(requested_modules: list) -> str:
         )
     for mod_name in all_modules:
         if "all" in requested_modules or mod_name in requested_modules:
-            (mod_locs, _) = importer.find_module(
+            mod_locs, _ = importer.find_module(
                 mod_name, ["cloudinit.config"], ["meta"]
             )
             if mod_locs:

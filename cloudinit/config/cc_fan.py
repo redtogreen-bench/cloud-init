@@ -37,9 +37,7 @@ meta: MetaSchema = {
     "description": MODULE_DESCRIPTION,
     "distros": distros,
     "frequency": PER_INSTANCE,
-    "examples": [
-        dedent(
-            """\
+    "examples": [dedent("""\
             fan:
               config: |
                 # fan 240
@@ -48,9 +46,7 @@ meta: MetaSchema = {
                 # fan 241
                 241.0.0.0/8 eth0/16 dhcp
               config_path: /etc/network/fan
-            """
-        )
-    ],
+            """)],
     "activate_by_schema_keys": ["fan"],
 }
 

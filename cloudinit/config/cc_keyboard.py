@@ -32,32 +32,26 @@ meta: MetaSchema = {
     "description": "Handle keyboard configuration.",
     "distros": supported_distros,
     "examples": [
-        dedent(
-            """\
+        dedent("""\
             # Set keyboard layout to "us"
             keyboard:
               layout: us
-            """
-        ),
-        dedent(
-            """\
+            """),
+        dedent("""\
             # Set specific keyboard layout, model, variant, options
             keyboard:
               layout: de
               model: pc105
               variant: nodeadkeys
               options: compose:rwin
-            """
-        ),
-        dedent(
-            """\
+            """),
+        dedent("""\
             # For Alpine Linux set specific keyboard layout and variant,
             # as used by setup-keymap. Model and options are ignored.
             keyboard:
               layout: gb
               variant: gb-extd
-            """
-        ),
+            """),
     ],
     "frequency": PER_INSTANCE,
     "activate_by_schema_keys": ["keyboard"],

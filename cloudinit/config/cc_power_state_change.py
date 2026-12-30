@@ -55,25 +55,21 @@ meta: MetaSchema = {
     "distros": [ALL_DISTROS],
     "frequency": PER_INSTANCE,
     "examples": [
-        dedent(
-            """\
+        dedent("""\
             power_state:
                 delay: now
                 mode: poweroff
                 message: Powering off
                 timeout: 2
                 condition: true
-            """
-        ),
-        dedent(
-            """\
+            """),
+        dedent("""\
             power_state:
                 delay: 30
                 mode: reboot
                 message: Rebooting machine
                 condition: test -f /var/tmp/reboot_me
-            """
-        ),
+            """),
     ],
     "activate_by_schema_keys": ["power_state"],
 }
@@ -90,7 +86,7 @@ def givecmdline(pid):
         #   PID COMM             ARGS
         #     1 init             /bin/init --
         if util.is_FreeBSD():
-            (output, _err) = subp.subp(["procstat", "-c", str(pid)])
+            output, _err = subp.subp(["procstat", "-c", str(pid)])
             line = output.splitlines()[1]
             m = re.search(r"\d+ (\w|\.|-)+\s+(/\w.+)", line)
             return m.group(2)
@@ -126,7 +122,7 @@ def check_condition(cond):
 
 def handle(name: str, cfg: Config, cloud: Cloud, args: list) -> None:
     try:
-        (args, timeout, condition) = load_power_state(cfg, cloud.distro)
+        args, timeout, condition = load_power_state(cfg, cloud.distro)
         if args is None:
             LOG.debug("no power_state provided. doing nothing")
             return

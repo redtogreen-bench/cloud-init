@@ -75,24 +75,20 @@ meta: MetaSchema = {
     "distros": [ALL_DISTROS],
     "frequency": frequency,
     "examples": [
-        dedent(
-            """\
+        dedent("""\
             growpart:
               mode: auto
               devices: ["/"]
               ignore_growroot_disabled: false
-            """
-        ),
-        dedent(
-            """\
+            """),
+        dedent("""\
             growpart:
               mode: growpart
               devices:
                 - "/"
                 - "/dev/vdb1"
               ignore_growroot_disabled: true
-            """
-        ),
+            """),
     ],
     "activate_by_schema_keys": [],
 }
@@ -157,12 +153,10 @@ class Resizer(ABC):
         self._distro = distro
 
     @abstractmethod
-    def available(self, devices: list) -> bool:
-        ...
+    def available(self, devices: list) -> bool: ...
 
     @abstractmethod
-    def resize(self, diskdev, partnum, partdev):
-        ...
+    def resize(self, diskdev, partnum, partdev): ...
 
 
 class ResizeGrowPart(Resizer):
@@ -556,7 +550,7 @@ def resize_devices(resizer, devices):
             # though we should probably grow the ability to
             continue
         try:
-            (disk, ptnum) = device_part_info(blockdev)
+            disk, ptnum = device_part_info(blockdev)
         except (TypeError, ValueError) as e:
             info.append(
                 (
@@ -568,7 +562,7 @@ def resize_devices(resizer, devices):
             continue
 
         try:
-            (old, new) = resizer.resize(disk, ptnum, blockdev)
+            old, new = resizer.resize(disk, ptnum, blockdev)
             if old == new:
                 info.append(
                     (

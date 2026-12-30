@@ -46,8 +46,7 @@ meta: MetaSchema = {
     "id": "cc_apt_configure",
     "name": "Apt Configure",
     "title": "Configure apt for the user",
-    "description": dedent(
-        """\
+    "description": dedent("""\
         This module handles both configuration of apt options and adding
         source lists.  There are configuration options such as
         ``apt_get_wrapper`` and ``apt_get_command`` that control how
@@ -69,12 +68,10 @@ meta: MetaSchema = {
 
         .. note::
             For more information about apt configuration, see the
-            ``Additional apt configuration`` example."""
-    ),
+            ``Additional apt configuration`` example."""),
     "distros": distros,
     "examples": [
-        dedent(
-            """\
+        dedent("""\
         apt:
           preserve_sources_list: false
           disable_suites:
@@ -138,10 +135,8 @@ meta: MetaSchema = {
                   key: |
                       ------BEGIN PGP PUBLIC KEY BLOCK-------
                       <key data>
-                      ------END PGP PUBLIC KEY BLOCK-------"""
-        ),
-        dedent(
-            """\
+                      ------END PGP PUBLIC KEY BLOCK-------"""),
+        dedent("""\
         # cloud-init version 23.4 will generate a deb822 formatted sources
         # file at /etc/apt/sources.list.d/<distro>.sources instead of
         # /etc/apt/sources.list when  `sources_list` content is deb822
@@ -152,8 +147,7 @@ meta: MetaSchema = {
               URIs: http://archive.ubuntu.com/ubuntu/
               Suites: $RELEASE
               Components: main
-            """
-        ),
+            """),
     ],
     "frequency": frequency,
     "activate_by_schema_keys": [],

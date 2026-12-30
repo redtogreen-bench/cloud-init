@@ -93,9 +93,7 @@ meta: MetaSchema = {
     "description": MODULE_DESCRIPTION,
     "distros": distros,
     "frequency": PER_INSTANCE,
-    "examples": [
-        dedent(
-            """\
+    "examples": [dedent("""\
             ca_certs:
               remove_defaults: true
               trusted:
@@ -104,9 +102,7 @@ meta: MetaSchema = {
                   -----BEGIN CERTIFICATE-----
                   YOUR-ORGS-TRUSTED-CA-CERT-HERE
                   -----END CERTIFICATE-----
-            """
-        )
-    ],
+            """)],
     "activate_by_schema_keys": ["ca_certs", "ca-certs"],
 }
 

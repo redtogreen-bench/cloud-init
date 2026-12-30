@@ -27,8 +27,7 @@ meta: MetaSchema = {
     "id": "cc_write_files",
     "name": "Write Files",
     "title": "write arbitrary files",
-    "description": dedent(
-        """\
+    "description": dedent("""\
         Write out arbitrary content to files, optionally setting permissions.
         Parent folders in the path are created if absent.
         Content can be specified in plain text or binary. Data encoded with
@@ -47,12 +46,10 @@ meta: MetaSchema = {
         LP:1707222.
 
     .. warning::
-       Existing files will be overridden."""
-    ),
+       Existing files will be overridden."""),
     "distros": ["all"],
     "examples": [
-        dedent(
-            """\
+        dedent("""\
         # Write out base64 encoded content to /etc/sysconfig/selinux
         write_files:
         - encoding: b64
@@ -60,20 +57,16 @@ meta: MetaSchema = {
           owner: root:root
           path: /etc/sysconfig/selinux
           permissions: '0644'
-        """
-        ),
-        dedent(
-            """\
+        """),
+        dedent("""\
         # Appending content to an existing file
         write_files:
         - content: |
             15 * * * * root ship_logs
           path: /etc/crontab
           append: true
-        """
-        ),
-        dedent(
-            """\
+        """),
+        dedent("""\
         # Provide gziped binary content
         write_files:
         - encoding: gzip
@@ -81,17 +74,13 @@ meta: MetaSchema = {
               H4sIAIDb/U8C/1NW1E/KzNMvzuBKTc7IV8hIzcnJVyjPL8pJ4QIA6N+MVxsAAAA=
           path: /usr/bin/hello
           permissions: '0755'
-        """
-        ),
-        dedent(
-            """\
+        """),
+        dedent("""\
         # Create an empty file on the system
         write_files:
         - path: /root/CLOUD_INIT_WAS_HERE
-        """
-        ),
-        dedent(
-            """\
+        """),
+        dedent("""\
         # Defer writing the file until after the package (Nginx) is
         # installed and its user is created alongside
         write_files:
@@ -108,8 +97,7 @@ meta: MetaSchema = {
           owner: 'nginx:nginx'
           permissions: '0640'
           defer: true
-        """
-        ),
+        """),
     ],
     "frequency": PER_INSTANCE,
     "activate_by_schema_keys": ["write_files"],
@@ -164,7 +152,7 @@ def write_files(name, files, owner: str):
     if not files:
         return
 
-    for (i, f_info) in enumerate(files):
+    for i, f_info in enumerate(files):
         path = f_info.get("path")
         if not path:
             LOG.warning(
@@ -176,7 +164,7 @@ def write_files(name, files, owner: str):
         path = os.path.abspath(path)
         extractions = canonicalize_extraction(f_info.get("encoding"))
         contents = extract_contents(f_info.get("content", ""), extractions)
-        (u, g) = util.extract_usergroup(f_info.get("owner", owner))
+        u, g = util.extract_usergroup(f_info.get("owner", owner))
         perms = decode_perms(f_info.get("permissions"), DEFAULT_PERMS)
         omode = "ab" if util.get_cfg_option_bool(f_info, "append") else "wb"
         util.write_file(

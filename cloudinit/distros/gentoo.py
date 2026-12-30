@@ -70,7 +70,7 @@ class Distro(distros.Distro):
         dev_names = entries.keys()
         nameservers = []
 
-        for (dev, info) in entries.items():
+        for dev, info in entries.items():
             if "dns-nameservers" in info:
                 nameservers.extend(info["dns-nameservers"])
             if dev == "lo":
@@ -111,7 +111,7 @@ class Distro(distros.Distro):
                     "default",
                 ]
                 try:
-                    (_out, err) = subp.subp(cmd)
+                    _out, err = subp.subp(cmd)
                     if len(err):
                         LOG.warning(
                             "Running %s resulted in stderr output: %s",
@@ -144,7 +144,7 @@ class Distro(distros.Distro):
             cmd,
         )
         try:
-            (_out, err) = subp.subp(cmd)
+            _out, err = subp.subp(cmd)
             if len(err):
                 LOG.warning(
                     "Running %s resulted in stderr output: %s", cmd, err
@@ -163,7 +163,7 @@ class Distro(distros.Distro):
             # Grab device names from init scripts
             cmd = ["ls", "/etc/init.d/net.*"]
             try:
-                (_out, err) = subp.subp(cmd)
+                _out, err = subp.subp(cmd)
                 if len(err):
                     LOG.warning(
                         "Running %s resulted in stderr output: %s", cmd, err

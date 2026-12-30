@@ -1,6 +1,6 @@
 # This file is part of cloud-init. See LICENSE file for license information.
 
-""" test_apk_configure
+"""test_apk_configure
 Test creation of repositories file
 """
 
@@ -92,8 +92,7 @@ class TestConfig(FilesystemMockingTestCase):
 
         cc_apk_configure.handle(self.name, config, self.cloud, self.args)
 
-        expected_content = textwrap.dedent(
-            """\
+        expected_content = textwrap.dedent("""\
             #
             # Created by cloud-init
             #
@@ -102,10 +101,7 @@ class TestConfig(FilesystemMockingTestCase):
 
             {0}/{1}/main
 
-            """.format(
-                DEFAULT_MIRROR_URL, alpine_version
-            )
-        )
+            """.format(DEFAULT_MIRROR_URL, alpine_version))
 
         self.assertEqual(expected_content, util.load_file(REPO_FILE))
 
@@ -126,8 +122,7 @@ class TestConfig(FilesystemMockingTestCase):
 
         cc_apk_configure.handle(self.name, config, self.cloud, self.args)
 
-        expected_content = textwrap.dedent(
-            """\
+        expected_content = textwrap.dedent("""\
             #
             # Created by cloud-init
             #
@@ -137,10 +132,7 @@ class TestConfig(FilesystemMockingTestCase):
             {0}/{1}/main
             {0}/{1}/community
 
-            """.format(
-                DEFAULT_MIRROR_URL, alpine_version
-            )
-        )
+            """.format(DEFAULT_MIRROR_URL, alpine_version))
 
         self.assertEqual(expected_content, util.load_file(REPO_FILE))
 
@@ -162,8 +154,7 @@ class TestConfig(FilesystemMockingTestCase):
 
         cc_apk_configure.handle(self.name, config, self.cloud, self.args)
 
-        expected_content = textwrap.dedent(
-            """\
+        expected_content = textwrap.dedent("""\
             #
             # Created by cloud-init
             #
@@ -177,10 +168,7 @@ class TestConfig(FilesystemMockingTestCase):
             #
             {0}/edge/testing
 
-            """.format(
-                DEFAULT_MIRROR_URL, alpine_version
-            )
-        )
+            """.format(DEFAULT_MIRROR_URL, alpine_version))
 
         self.assertEqual(expected_content, util.load_file(REPO_FILE))
 
@@ -202,8 +190,7 @@ class TestConfig(FilesystemMockingTestCase):
 
         cc_apk_configure.handle(self.name, config, self.cloud, self.args)
 
-        expected_content = textwrap.dedent(
-            """\
+        expected_content = textwrap.dedent("""\
             #
             # Created by cloud-init
             #
@@ -214,10 +201,7 @@ class TestConfig(FilesystemMockingTestCase):
             {0}/{1}/community
             {0}/{1}/testing
 
-            """.format(
-                DEFAULT_MIRROR_URL, alpine_version
-            )
-        )
+            """.format(DEFAULT_MIRROR_URL, alpine_version))
 
         self.assertEqual(expected_content, util.load_file(REPO_FILE))
 
@@ -241,8 +225,7 @@ class TestConfig(FilesystemMockingTestCase):
 
         cc_apk_configure.handle(self.name, config, self.cloud, self.args)
 
-        expected_content = textwrap.dedent(
-            """\
+        expected_content = textwrap.dedent("""\
             #
             # Created by cloud-init
             #
@@ -261,10 +244,7 @@ class TestConfig(FilesystemMockingTestCase):
             #
             {2}/{1}
 
-            """.format(
-                DEFAULT_MIRROR_URL, alpine_version, local_repo_url
-            )
-        )
+            """.format(DEFAULT_MIRROR_URL, alpine_version, local_repo_url))
 
         self.assertEqual(expected_content, util.load_file(REPO_FILE))
 
@@ -288,8 +268,7 @@ class TestConfig(FilesystemMockingTestCase):
 
         cc_apk_configure.handle(self.name, config, self.cloud, self.args)
 
-        expected_content = textwrap.dedent(
-            """\
+        expected_content = textwrap.dedent("""\
             #
             # Created by cloud-init
             #
@@ -305,10 +284,7 @@ class TestConfig(FilesystemMockingTestCase):
             #
             {2}/{1}
 
-            """.format(
-                DEFAULT_MIRROR_URL, alpine_version, local_repo_url
-            )
-        )
+            """.format(DEFAULT_MIRROR_URL, alpine_version, local_repo_url))
 
         self.assertEqual(expected_content, util.load_file(REPO_FILE))
 

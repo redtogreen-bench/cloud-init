@@ -104,8 +104,7 @@ meta: MetaSchema = {
     "id": "cc_chef",
     "name": "Chef",
     "title": "module that configures, starts and installs chef",
-    "description": dedent(
-        """\
+    "description": dedent("""\
         This module enables chef to be installed (from packages,
         gems, or from omnibus). Before this occurs, chef configuration is
         written to disk (validation.pem, client.pem, firstboot.json,
@@ -113,12 +112,9 @@ meta: MetaSchema = {
         /var/log/chef and so-on). If configured, chef will be
         installed and started in either daemon or non-daemon mode.
         If run in non-daemon mode, post run actions are executed to do
-        finishing activities such as removing validation.pem."""
-    ),
+        finishing activities such as removing validation.pem."""),
     "distros": distros,
-    "examples": [
-        dedent(
-            """
+    "examples": [dedent("""
         chef:
           directories:
             - /etc/chef
@@ -139,9 +135,7 @@ meta: MetaSchema = {
           omnibus_url_retries: 2
           server_url: https://chef.yourorg.com:4000
           ssl_verify_mode: :verify_peer
-          validation_name: yourorg-validator"""
-        )
-    ],
+          validation_name: yourorg-validator""")],
     "frequency": frequency,
     "activate_by_schema_keys": ["chef"],
 }

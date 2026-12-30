@@ -26,7 +26,7 @@ GPG_LIST = [
 def export_armour(key):
     """Export gpg key, armoured key gets returned"""
     try:
-        (armour, _) = subp.subp(
+        armour, _ = subp.subp(
             ["gpg", "--export", "--armour", key], capture=True
         )
     except subp.ProcessExecutionError as error:
@@ -57,7 +57,7 @@ def list(key_file, human_output=False):
         cmd.append("--with-colons")
 
     cmd.append(key_file)
-    (stdout, stderr) = subp.subp(cmd, capture=True)
+    stdout, stderr = subp.subp(cmd, capture=True)
     if stderr:
         LOG.warning('Failed to export armoured key "%s": %s', key_file, stderr)
     return stdout

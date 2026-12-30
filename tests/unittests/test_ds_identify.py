@@ -738,7 +738,7 @@ class TestDsIdentify(DsIdentifyBase):
 
         # updating the uname to ppc64 though should get a maybe.
         data.update({"mocks": [MOCK_VIRT_IS_KVM, MOCK_UNAME_IS_PPC64]})
-        (_, _, err, _, _) = self._check_via_dict(
+        _, _, err, _, _ = self._check_via_dict(
             data, RC_FOUND, dslist=["OpenStack", "None"]
         )
         self.assertIn("check for 'OpenStack' returned maybe", err)
@@ -1305,8 +1305,7 @@ VALID_CFG = {
             # Also include a datasource list of more than just
             # [NoCloud, None], because that would automatically select
             # NoCloud without checking
-            "etc/cloud/cloud.cfg": dedent(
-                """\
+            "etc/cloud/cloud.cfg": dedent("""\
                 datasource_list: [ Azure, Openstack, NoCloud, None ]
                 datasource:
                   NoCloud:
@@ -1315,8 +1314,7 @@ VALID_CFG = {
                       hostname: footbar
                     meta-data: |
                       instance_id: cloud-image
-                """
-            )
+                """)
         },
     },
     "NoCloud-fbsd": {

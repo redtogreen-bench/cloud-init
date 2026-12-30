@@ -365,7 +365,7 @@ def parse_shell_config(
 
     cmd.extend(bash)
 
-    (output, _error) = subp.subp(cmd, data=bcmd)
+    output, _error = subp.subp(cmd, data=bcmd)
 
     # exclude vars in bash that change on their own or that we used
     excluded = (
@@ -387,7 +387,7 @@ def parse_shell_config(
     # Add to ret only things were changed and not in excluded.
     for line in output.split("\x00"):
         try:
-            (key, val) = line.split("=", 1)
+            key, val = line.split("=", 1)
             if target is preset:
                 preset[key] = val
             elif key not in excluded and (

@@ -40,9 +40,7 @@ meta: MetaSchema = {
     "description": MODULE_DESCRIPTION,
     "distros": distros,
     "frequency": PER_INSTANCE,
-    "examples": [
-        dedent(
-            """\
+    "examples": [dedent("""\
             grub_dpkg:
               enabled: true
               # BIOS mode (install_devices needs disk)
@@ -50,9 +48,7 @@ meta: MetaSchema = {
               grub-pc/install_devices_empty: false
               # EFI mode (install_devices needs partition)
               grub-efi/install_devices: /dev/sda
-            """
-        )
-    ],
+            """)],
     "activate_by_schema_keys": [],
 }
 

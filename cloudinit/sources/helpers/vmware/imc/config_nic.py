@@ -106,12 +106,12 @@ class NicConfigurator:
         route_list = []
 
         # Customize IPv4
-        (subnets, routes) = self.gen_ipv4(name, nic)
+        subnets, routes = self.gen_ipv4(name, nic)
         subnet_list.extend(subnets)
         route_list.extend(routes)
 
         # Customize IPv6
-        (subnets, routes) = self.gen_ipv6(name, nic)
+        subnets, routes = self.gen_ipv6(name, nic)
         subnet_list.extend(subnets)
         route_list.extend(routes)
 

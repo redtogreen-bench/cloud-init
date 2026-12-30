@@ -1,5 +1,6 @@
 # This file is part of cloud-init. See LICENSE file for license information.
 """Install hotplug udev rules if supported and enabled"""
+
 import logging
 import os
 from textwrap import dedent
@@ -16,8 +17,7 @@ meta: MetaSchema = {
     "id": "cc_install_hotplug",
     "name": "Install Hotplug",
     "title": "Install hotplug udev rules if supported and enabled",
-    "description": dedent(
-        """\
+    "description": dedent("""\
         This module will install the udev rules to enable hotplug if
         supported by the datasource and enabled in the userdata. The udev
         rules will be installed as
@@ -30,27 +30,22 @@ meta: MetaSchema = {
         network configuration.
 
         Currently supported datasources: Openstack, EC2
-    """
-    ),
+    """),
     "distros": [ALL_DISTROS],
     "frequency": PER_INSTANCE,
     "examples": [
-        dedent(
-            """\
+        dedent("""\
             # Enable hotplug of network devices
             updates:
               network:
                 when: ["hotplug"]
-        """
-        ),
-        dedent(
-            """\
+        """),
+        dedent("""\
             # Enable network hotplug alongside boot event
             updates:
               network:
                 when: ["boot", "hotplug"]
-        """
-        ),
+        """),
     ],
     "activate_by_schema_keys": [],
 }

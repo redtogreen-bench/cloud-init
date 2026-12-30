@@ -37,9 +37,7 @@ meta: MetaSchema = {
     "description": MODULE_DESCRIPTION,
     "distros": [ALL_DISTROS],
     "frequency": PER_INSTANCE,
-    "examples": [
-        dedent(
-            """\
+    "examples": [dedent("""\
             salt_minion:
                 pkg_name: salt-minion
                 service_name: salt-minion
@@ -63,9 +61,7 @@ meta: MetaSchema = {
                     <key data>
                     ------END PRIVATE KEY-------
                 pki_dir: /etc/salt/pki/minion
-            """
-        )
-    ],
+            """)],
     "activate_by_schema_keys": ["salt_minion"],
 }
 

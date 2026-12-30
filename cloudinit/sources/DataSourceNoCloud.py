@@ -172,7 +172,7 @@ class DataSourceNoCloud(sources.DataSource):
 
             # This could throw errors, but the user told us to do it
             # so if errors are raised, let them raise
-            (md_seed, ud, vd) = util.read_seeded(seedfrom, timeout=None)
+            md_seed, ud, vd = util.read_seeded(seedfrom, timeout=None)
             LOG.debug("Using seeded cache data from %s", seedfrom)
 
             # Values in the command line override those from the seed
@@ -333,7 +333,7 @@ def parse_cmdline_data(ds_id, fill, cmdline=None):
         if item == "":
             continue
         try:
-            (k, v) = item.split("=", 1)
+            k, v = item.split("=", 1)
         except Exception:
             k = item
             v = None

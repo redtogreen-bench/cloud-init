@@ -78,9 +78,9 @@ def update_event_enabled(
     case, we only have the data source's `default_update_events`,
     so an event that should be enabled in userdata may be denied.
     """
-    default_events: Dict[
-        EventScope, Set[EventType]
-    ] = datasource.default_update_events
+    default_events: Dict[EventScope, Set[EventType]] = (
+        datasource.default_update_events
+    )
     user_events: Dict[EventScope, Set[EventType]] = userdata_to_events(
         cfg.get("updates", {})
     )
@@ -354,10 +354,10 @@ class Init:
 
         if not ds:
             util.del_file(self.paths.instance_link)
-            (cfg_list, pkg_list) = self._get_datasources()
+            cfg_list, pkg_list = self._get_datasources()
             # Deep copy so that user-data handlers can not modify
             # (which will affect user-data handlers down the line...)
-            (ds, dsname) = sources.find_source(
+            ds, dsname = sources.find_source(
                 self.cfg,
                 self.distro,
                 self.paths,
@@ -636,7 +636,7 @@ class Init:
             if not path or not os.path.isdir(path):
                 return
             potential_handlers = util.get_modules_from_dir(path)
-            for (fname, mod_name) in potential_handlers.items():
+            for fname, mod_name in potential_handlers.items():
                 try:
                     mod_locs, looked_locs = importer.find_module(
                         mod_name, [""], ["list_types", "handle_part"]
@@ -684,7 +684,7 @@ class Init:
 
         def init_handlers():
             # Init the handlers first
-            for (_ctype, mod) in c_handlers.items():
+            for _ctype, mod in c_handlers.items():
                 if mod in c_handlers.initialized:
                     # Avoid initiating the same module twice (if said module
                     # is registered to more than one content-type).
@@ -711,7 +711,7 @@ class Init:
 
         def finalize_handlers():
             # Give callbacks opportunity to finalize
-            for (_ctype, mod) in c_handlers.items():
+            for _ctype, mod in c_handlers.items():
                 if mod not in c_handlers.initialized:
                     # Said module was never inited in the first place, so lets
                     # not attempt to finalize those that never got called.
@@ -922,9 +922,9 @@ class Init:
         }
 
         if self.datasource and hasattr(self.datasource, "network_config"):
-            available_cfgs[
-                NetworkConfigSource.DS
-            ] = self.datasource.network_config
+            available_cfgs[NetworkConfigSource.DS] = (
+                self.datasource.network_config
+            )
 
         if self.datasource:
             order = self.datasource.network_config_sources

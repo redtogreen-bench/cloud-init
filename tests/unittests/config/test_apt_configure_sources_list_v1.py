@@ -1,8 +1,9 @@
 # This file is part of cloud-init. See LICENSE file for license information.
 
-""" test_handler_apt_configure_sources_list
+"""test_handler_apt_configure_sources_list
 Test templating of sources list
 """
+
 import stat
 
 import pytest

@@ -27,8 +27,7 @@ meta: MetaSchema = {
     "id": "cc_resizefs",
     "name": "Resizefs",
     "title": "Resize filesystem",
-    "description": dedent(
-        """\
+    "description": dedent("""\
         Resize a filesystem to use all avaliable space on partition. This
         module is useful along with ``cc_growpart`` and will ensure that if the
         root partition has been resized the root filesystem will be resized
@@ -37,8 +36,7 @@ meta: MetaSchema = {
         running. Optionally, the resize operation can be performed in the
         background while cloud-init continues running modules. This can be
         enabled by setting ``resize_rootfs`` to ``noblock``. This module can be
-        disabled altogether by setting ``resize_rootfs`` to ``false``."""
-    ),
+        disabled altogether by setting ``resize_rootfs`` to ``false``."""),
     "distros": [ALL_DISTROS],
     "examples": [
         "resize_rootfs: false  # disable root filesystem resize operation",
@@ -250,7 +248,7 @@ def handle(name: str, cfg: Config, cloud: Cloud, args: list) -> None:
         LOG.warning("Could not determine filesystem type of %s", resize_what)
         return
 
-    (devpth, fs_type, mount_point) = result
+    devpth, fs_type, mount_point = result
 
     # if we have a zfs then our device path at this point
     # is the zfs label. For example: vmzroot/ROOT/freebsd
@@ -279,7 +277,7 @@ def handle(name: str, cfg: Config, cloud: Cloud, args: list) -> None:
         return
 
     fstype_lc = fs_type.lower()
-    for (pfix, root_cmd) in RESIZE_FS_PREFIXES_CMDS:
+    for pfix, root_cmd in RESIZE_FS_PREFIXES_CMDS:
         if fstype_lc.startswith(pfix):
             resizer = root_cmd
             break

@@ -48,18 +48,15 @@ meta: MetaSchema = {
     "distros": [ALL_DISTROS],
     "frequency": PER_INSTANCE,
     "examples": [
-        dedent(
-            """\
+        dedent("""\
             random_seed:
               file: /dev/urandom
               data: my random string
               encoding: raw
               command: ['sh', '-c', 'dd if=/dev/urandom of=$RANDOM_SEED_FILE']
               command_required: true
-            """
-        ),
-        dedent(
-            """\
+            """),
+        dedent("""\
             # To use 'pollinate' to gather data from a remote entropy
             # server and write it to '/dev/urandom', the following
             # could be used:
@@ -67,8 +64,7 @@ meta: MetaSchema = {
               file: /dev/urandom
               command: ["pollinate", "--server=http://local.polinate.server"]
               command_required: true
-            """
-        ),
+            """),
     ],
     "activate_by_schema_keys": [],
 }

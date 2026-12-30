@@ -92,6 +92,7 @@ TODO:
    it seems it is not the same as data's uuid in the os_code case
    but is in the template case.
 """
+
 import base64
 import json
 import logging
@@ -357,7 +358,7 @@ def metadata_from_dir(source_dir):
     ]
 
     results = {}
-    for (name, path, transl) in files:
+    for name, path, transl in files:
         fpath = os.path.join(source_dir, path)
         raw = None
         try:

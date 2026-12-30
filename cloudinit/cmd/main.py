@@ -117,7 +117,7 @@ def extract_fns(args):
 
 def run_module_section(mods: Modules, action_name, section):
     full_section_name = MOD_SECTION_TPL % (section)
-    (which_ran, failures) = mods.run_section(full_section_name)
+    which_ran, failures = mods.run_section(full_section_name)
     total_attempted = len(which_ran) + len(failures)
     if total_attempted == 0:
         msg = "No '%s' modules to run under section '%s'" % (
@@ -337,7 +337,7 @@ def main_init(name, args):
     try:
         early_logs.append((logging.DEBUG, "Closing stdin."))
         util.close_stdin()
-        (outfmt, errfmt) = util.fixup_output(init.cfg, name)
+        outfmt, errfmt = util.fixup_output(init.cfg, name)
     except Exception:
         msg = "Failed to setup output redirection!"
         util.logexc(LOG, msg)
@@ -467,7 +467,7 @@ def main_init(name, args):
         # Attempt to consume the data per instance.
         # This may run user-data handlers and/or perform
         # url downloads and such as needed.
-        (ran, _results) = init.cloudify().run(
+        ran, _results = init.cloudify().run(
             "consume_data",
             init.consume_data,
             args=[PER_INSTANCE],
@@ -504,10 +504,10 @@ def main_init(name, args):
     try:
         outfmt_orig = outfmt
         errfmt_orig = errfmt
-        (outfmt, errfmt) = util.get_output_cfg(mods.cfg, name)
+        outfmt, errfmt = util.get_output_cfg(mods.cfg, name)
         if outfmt_orig != outfmt or errfmt_orig != errfmt:
             LOG.warning("Stdout, stderr changing to (%s, %s)", outfmt, errfmt)
-            (outfmt, errfmt) = util.fixup_output(mods.cfg, name)
+            outfmt, errfmt = util.fixup_output(mods.cfg, name)
     except Exception:
         util.logexc(LOG, "Failed to re-adjust output redirection!")
     setup_logging(mods.cfg)
@@ -599,7 +599,7 @@ def main_modules(action_name, args):
         util.logexc(LOG, msg)
         print_exc(msg)
         if not args.force:
-            return [(msg)]
+            return [msg]
     _maybe_persist_instance_data(init)
     # Stage 3
     mods = Modules(init, extract_fns(args), reporter=args.reporter)
@@ -685,7 +685,7 @@ def main_single(name, args):
     welcome(name, msg=w_msg)
 
     # Stage 5
-    (which_ran, failures) = mods.run_single(mod_name, mod_args, mod_freq)
+    which_ran, failures = mods.run_single(mod_name, mod_args, mod_freq)
     if failures:
         LOG.warning("Ran %s but it failed!", mod_name)
         return 1
@@ -717,7 +717,7 @@ def status_wrapper(name, args, data_d=None, link_d=None):
         )
     )
 
-    (_name, functor) = args.action
+    _name, functor = args.action
 
     if name == "init":
         if args.local:
@@ -780,7 +780,7 @@ def status_wrapper(name, args, data_d=None, link_d=None):
     try:
         ret = functor(name, args)
         if mode in ("init", "init-local"):
-            (datasource, errors) = ret
+            datasource, errors = ret
             if datasource is not None:
                 v1["datasource"] = str(datasource)
         else:
@@ -835,7 +835,7 @@ def _maybe_set_hostname(init, stage, retry_stage):
     @param retry_stage: String represented logs upon error setting hostname.
     """
     cloud = init.cloudify()
-    (hostname, _fqdn, _) = util.get_hostname_fqdn(
+    hostname, _fqdn, _ = util.get_hostname_fqdn(
         init.cfg, cloud, metadata_only=True
     )
     if hostname:  # meta-data or user-data hostname content
@@ -1072,7 +1072,7 @@ def main(sysv_args=None):
     args = parser.parse_args(args=sysv_args)
 
     # Subparsers.required = True and each subparser sets action=(name, functor)
-    (name, functor) = args.action
+    name, functor = args.action
 
     # Setup basic logging for cloud-init:
     # - for cloud-init stages if --debug

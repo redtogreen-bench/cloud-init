@@ -81,8 +81,7 @@ class TestReadOvfEnv(CiTestCase):
         self.assertIsNone(ud)
 
     def test_with_b64_network_config_enable_read_network(self):
-        network_config = dedent(
-            """\
+        network_config = dedent("""\
         network:
            version: 2
            ethernets:
@@ -99,8 +98,7 @@ class TestReadOvfEnv(CiTestCase):
                  dhcp4: false
                  addresses:
                  - 10.10.10.1/24
-        """
-        )
+        """)
         network_config_b64 = base64.b64encode(network_config.encode()).decode()
         props = {
             "network-config": network_config_b64,
@@ -132,8 +130,7 @@ class TestReadOvfEnv(CiTestCase):
         self.assertIsNone(ud)
 
     def test_with_non_b64_network_config_enable_read_network(self):
-        network_config = dedent(
-            """\
+        network_config = dedent("""\
         network:
            version: 2
            ethernets:
@@ -150,8 +147,7 @@ class TestReadOvfEnv(CiTestCase):
                  dhcp4: false
                  addresses:
                  - 10.10.10.1/24
-        """
-        )
+        """)
         props = {
             "network-config": network_config,
             "password": "passw0rd",
@@ -164,8 +160,7 @@ class TestReadOvfEnv(CiTestCase):
         self.assertIsNone(ud)
 
     def test_with_b64_network_config_disable_read_network(self):
-        network_config = dedent(
-            """\
+        network_config = dedent("""\
         network:
            version: 2
            ethernets:
@@ -182,8 +177,7 @@ class TestReadOvfEnv(CiTestCase):
                  dhcp4: false
                  addresses:
                  - 10.10.10.1/24
-        """
-        )
+        """)
         network_config_b64 = base64.b64encode(network_config.encode()).decode()
         props = {
             "network-config": network_config_b64,
@@ -238,8 +232,7 @@ class TestDatasourceOVF(CiTestCase):
         self._test_get_data_with_network_config(guestinfo=True, iso=False)
 
     def _test_get_data_with_network_config(self, guestinfo, iso):
-        network_config = dedent(
-            """\
+        network_config = dedent("""\
         network:
            version: 2
            ethernets:
@@ -255,8 +248,7 @@ class TestDatasourceOVF(CiTestCase):
                  dhcp4: false
                  addresses:
                  - 10.10.10.1/24
-        """
-        )
+        """)
         network_config_b64 = base64.b64encode(network_config.encode()).decode()
         props = {
             "network-config": network_config_b64,

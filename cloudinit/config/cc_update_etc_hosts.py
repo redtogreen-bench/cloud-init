@@ -54,17 +54,14 @@ meta: MetaSchema = {
     "description": MODULE_DESCRIPTION,
     "distros": distros,
     "examples": [
-        dedent(
-            """\
+        dedent("""\
     # Do not update or manage /etc/hosts at all. This is the default behavior.
     #
     # Whatever is present at instance boot time will be present after boot.
     # User changes will not be overwritten.
     manage_etc_hosts: false
-    """
-        ),
-        dedent(
-            """\
+    """),
+        dedent("""\
     # Manage /etc/hosts with cloud-init.
     # On every boot, /etc/hosts will be re-written from
     # ``/etc/cloud/templates/hosts.tmpl``.
@@ -77,18 +74,15 @@ meta: MetaSchema = {
     # To make modifications persistent across a reboot, you must modify
     # ``/etc/cloud/templates/hosts.tmpl``.
     manage_etc_hosts: true
-    """
-        ),
-        dedent(
-            """\
+    """),
+        dedent("""\
     # Update /etc/hosts every boot providing a "localhost" 127.0.1.1 entry
     # with the latest hostname and fqdn as provided by either IMDS or
     # cloud-config.
     # All other entries will be left as is.
     # 'ping `hostname`' will ping 127.0.1.1
     manage_etc_hosts: localhost
-    """
-        ),
+    """),
     ],
     "frequency": PER_ALWAYS,
     "activate_by_schema_keys": ["manage_etc_hosts"],
@@ -110,7 +104,7 @@ def handle(name: str, cfg: Config, cloud: Cloud, args: list) -> None:
                 deprecated_version="22.2",
                 extra_message="Use 'true' instead.",
             )
-        (hostname, fqdn, _) = util.get_hostname_fqdn(cfg, cloud)
+        hostname, fqdn, _ = util.get_hostname_fqdn(cfg, cloud)
         if not hostname:
             LOG.warning(
                 "Option 'manage_etc_hosts' was set, but no hostname was found"
@@ -132,7 +126,7 @@ def handle(name: str, cfg: Config, cloud: Cloud, args: list) -> None:
         )
 
     elif manage_hosts == "localhost":
-        (hostname, fqdn, _) = util.get_hostname_fqdn(cfg, cloud)
+        hostname, fqdn, _ = util.get_hostname_fqdn(cfg, cloud)
         if not hostname:
             LOG.warning(
                 "Option 'manage_etc_hosts' was set, but no hostname was found"

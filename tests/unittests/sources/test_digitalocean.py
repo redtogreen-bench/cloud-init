@@ -20,8 +20,7 @@ DO_MULTIPLE_KEYS = [
 DO_SINGLE_KEY = "ssh-rsa AAAAB3NzaC1yc2EAAAA... test@do.co"
 
 # the following JSON was taken from droplet (that's why its a string)
-DO_META = json.loads(
-    """
+DO_META = json.loads("""
 {
   "droplet_id": "22532410",
   "hostname": "utl-96268",
@@ -77,8 +76,7 @@ DO_META = json.loads(
     ]
   }
 }
-"""
-)
+""")
 
 # This has no private interface
 DO_META_2 = {
@@ -330,7 +328,7 @@ class TestNetworkConvert(CiTestCase):
         self.assertEqual(len(gateways), 2)
 
         # make that the ipv6 gateway is there
-        (nic_def, meta_def) = self._get_nic_definition("public", "eth0")
+        nic_def, meta_def = self._get_nic_definition("public", "eth0")
         ipv4_def = meta_def.get("ipv4")
         self.assertIn(ipv4_def.get("gateway"), gateways)
 
@@ -340,21 +338,21 @@ class TestNetworkConvert(CiTestCase):
 
     def test_public_interface_defined(self):
         """test that the public interface is defined as eth0"""
-        (nic_def, meta_def) = self._get_nic_definition("public", "eth0")
+        nic_def, meta_def = self._get_nic_definition("public", "eth0")
         self.assertEqual("eth0", nic_def.get("name"))
         self.assertEqual(meta_def.get("mac"), nic_def.get("mac_address"))
         self.assertEqual("physical", nic_def.get("type"))
 
     def test_private_interface_defined(self):
         """test that the private interface is defined as eth1"""
-        (nic_def, meta_def) = self._get_nic_definition("private", "eth1")
+        nic_def, meta_def = self._get_nic_definition("private", "eth1")
         self.assertEqual("eth1", nic_def.get("name"))
         self.assertEqual(meta_def.get("mac"), nic_def.get("mac_address"))
         self.assertEqual("physical", nic_def.get("type"))
 
     def test_public_interface_ipv6(self):
         """test public ipv6 addressing"""
-        (nic_def, meta_def) = self._get_nic_definition("public", "eth0")
+        nic_def, meta_def = self._get_nic_definition("public", "eth0")
         ipv6_def = meta_def.get("ipv6")
         self.assertIsNotNone(ipv6_def)
 
@@ -371,7 +369,7 @@ class TestNetworkConvert(CiTestCase):
 
     def test_public_interface_ipv4(self):
         """test public ipv4 addressing"""
-        (nic_def, meta_def) = self._get_nic_definition("public", "eth0")
+        nic_def, meta_def = self._get_nic_definition("public", "eth0")
         ipv4_def = meta_def.get("ipv4")
         self.assertIsNotNone(ipv4_def)
 
@@ -384,7 +382,7 @@ class TestNetworkConvert(CiTestCase):
 
     def test_public_interface_anchor_ipv4(self):
         """test public ipv4 addressing"""
-        (nic_def, meta_def) = self._get_nic_definition("public", "eth0")
+        nic_def, meta_def = self._get_nic_definition("public", "eth0")
         ipv4_def = meta_def.get("anchor_ipv4")
         self.assertIsNotNone(ipv4_def)
 

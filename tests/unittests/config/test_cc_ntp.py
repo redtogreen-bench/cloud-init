@@ -79,7 +79,7 @@ class TestNtp(FilesystemMockingTestCase):
             template = TIMESYNCD_TEMPLATE
         else:
             template = NTP_TEMPLATE
-        (confpath, _template_fn) = self._generate_template(template=template)
+        confpath, _template_fn = self._generate_template(template=template)
         ntpconfig = copy.deepcopy(dcfg[client])
         ntpconfig["confpath"] = confpath
         ntpconfig["template_name"] = os.path.basename(confpath)
@@ -137,7 +137,7 @@ class TestNtp(FilesystemMockingTestCase):
         """write_ntp_config_template reads from $client.conf.distro.tmpl"""
         servers = []
         pools = ["10.0.0.1", "10.0.0.2"]
-        (confpath, template_fn) = self._generate_template()
+        confpath, template_fn = self._generate_template()
         mock_path = "cloudinit.config.cc_ntp.temp_utils._TMPDIR"
         with mock.patch(mock_path, self.new_root):
             cc_ntp.write_ntp_config_template(
@@ -162,7 +162,7 @@ class TestNtp(FilesystemMockingTestCase):
         distro = "ubuntu"
         pools = cc_ntp.generate_server_names(distro)
         servers = []
-        (confpath, template_fn) = self._generate_template()
+        confpath, template_fn = self._generate_template()
         mock_path = "cloudinit.config.cc_ntp.temp_utils._TMPDIR"
         with mock.patch(mock_path, self.new_root):
             cc_ntp.write_ntp_config_template(
@@ -185,7 +185,7 @@ class TestNtp(FilesystemMockingTestCase):
         """
         distro = "sles"
         default_pools = cc_ntp.generate_server_names(distro)
-        (confpath, template_fn) = self._generate_template()
+        confpath, template_fn = self._generate_template()
 
         cc_ntp.write_ntp_config_template(
             distro,
@@ -212,7 +212,7 @@ class TestNtp(FilesystemMockingTestCase):
         """Test timesycnd template is correct"""
         pools = ["0.mycompany.pool.ntp.org", "3.mycompany.pool.ntp.org"]
         servers = ["192.168.23.3", "192.168.23.4"]
-        (confpath, template_fn) = self._generate_template(
+        confpath, template_fn = self._generate_template(
             template=TIMESYNCD_TEMPLATE
         )
         cc_ntp.write_ntp_config_template(

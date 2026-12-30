@@ -1,4 +1,5 @@
 """ansible enables running on first boot either ansible-pull"""
+
 import abc
 import logging
 import os
@@ -24,8 +25,7 @@ meta: MetaSchema = {
     "frequency": PER_INSTANCE,
     "distros": [ALL_DISTROS],
     "activate_by_schema_keys": ["ansible"],
-    "description": dedent(
-        """\
+    "description": dedent("""\
         This module provides ``ansible`` integration for
         augmenting cloud-init's configuration of the local
         node.
@@ -34,29 +34,24 @@ meta: MetaSchema = {
         This module installs ansible during boot and
         then uses ``ansible-pull`` to run the playbook
         repository at the remote URL.
-        """
-    ),
+        """),
     "examples": [
-        dedent(
-            """\
+        dedent("""\
             ansible:
               package_name: ansible-core
               install_method: distro
               pull:
                 url: "https://github.com/holmanb/vmboot.git"
                 playbook_name: ubuntu.yml
-            """
-        ),
-        dedent(
-            """\
+            """),
+        dedent("""\
             ansible:
               package_name: ansible-core
               install_method: pip
               pull:
                 url: "https://github.com/holmanb/vmboot.git"
                 playbook_name: ubuntu.yml
-            """
-        ),
+            """),
     ],
 }
 

@@ -27,12 +27,10 @@ meta: MetaSchema = {
     "id": "cc_disable_ec2_metadata",
     "name": "Disable EC2 Metadata",
     "title": "Disable AWS EC2 Metadata",
-    "description": dedent(
-        """\
+    "description": dedent("""\
         This module can disable the ec2 datasource by rejecting the route to
         ``169.254.169.254``, the usual route to the datasource. This module
-        is disabled by default."""
-    ),
+        is disabled by default."""),
     "distros": [ALL_DISTROS],
     "frequency": PER_ALWAYS,
     "examples": ["disable_ec2_metadata: true"],

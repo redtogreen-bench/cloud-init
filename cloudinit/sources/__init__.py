@@ -739,7 +739,7 @@ class DataSource(CloudInitPickleMixin, metaclass=abc.ABCMeta):
         # we want to return the correct value for what will actually
         # exist in this instance
         mappings = {"sd": ("vd", "xvd", "vtb")}
-        for (nfrom, tlist) in mappings.items():
+        for nfrom, tlist in mappings.items():
             if not short_name.startswith(nfrom):
                 continue
             for nto in tlist:
@@ -979,7 +979,7 @@ def normalize_pubkey_data(pubkey_data):
         return list(pubkey_data)
 
     if isinstance(pubkey_data, (dict)):
-        for (_keyname, klist) in pubkey_data.items():
+        for _keyname, klist in pubkey_data.items():
             # lp:506332 uec metadata service responds with
             # data that makes boto populate a string for 'klist' rather
             # than a list.
@@ -1089,7 +1089,7 @@ def canonical_cloud_id(cloud_name, region, platform):
             return cloud_name
         return platform
     for prefix, cloud_id_test in CLOUD_ID_REGION_PREFIX_MAP.items():
-        (cloud_id, valid_cloud) = cloud_id_test
+        cloud_id, valid_cloud = cloud_id_test
         if region.startswith(prefix) and valid_cloud(cloud_name):
             return cloud_id
     if cloud_name != METADATA_UNKNOWN:
@@ -1135,7 +1135,7 @@ class BrokenMetadata(IOError):
 def list_from_depends(depends, ds_list):
     ret_list = []
     depset = set(depends)
-    for (cls, deps) in ds_list:
+    for cls, deps in ds_list:
         if depset == set(deps):
             ret_list.append(cls)
     return ret_list

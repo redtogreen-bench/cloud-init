@@ -1,4 +1,5 @@
 """Networking-related tests."""
+
 import pytest
 import yaml
 

@@ -64,9 +64,7 @@ meta: MetaSchema = {
     "description": MODULE_DESCRIPTION,
     "distros": [ALL_DISTROS],
     "frequency": PER_INSTANCE,
-    "examples": [
-        dedent(
-            """\
+    "examples": [dedent("""\
             device_aliases:
               my_alias: /dev/sdb
               swap_disk: /dev/sdc
@@ -102,9 +100,7 @@ meta: MetaSchema = {
             - ["my_alias.2", "/mnt2"]
             - ["swap_disk.1", "none", "swap", "sw", "0", "0"]
             - ["/dev/sdd1", "/mnt3"]
-            """
-        )
-    ],
+            """)],
     "activate_by_schema_keys": ["disk_setup", "fs_setup"],
 }
 
@@ -203,7 +199,7 @@ def update_fs_setup_devices(disk_setup, tformer):
         if origname is None:
             continue
 
-        (dev, part) = util.expand_dotted_devname(origname)
+        dev, part = util.expand_dotted_devname(origname)
 
         tformed = tformer(dev)
         if tformed is not None:

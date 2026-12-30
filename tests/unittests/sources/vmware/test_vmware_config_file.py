@@ -60,10 +60,10 @@ class TestVmwareConfigFile(CiTestCase):
         cf = ConfigFile("tests/data/vmware/cust-dhcp-2nic.cfg")
         conf = Config(cf)
 
-        (md1, _) = get_non_network_data_from_vmware_cust_cfg(conf)
+        md1, _ = get_non_network_data_from_vmware_cust_cfg(conf)
         self.assertFalse("instance-id" in md1)
 
-        (md2, _) = get_non_network_data_from_vmware_cust_cfg(conf)
+        md2, _ = get_non_network_data_from_vmware_cust_cfg(conf)
         self.assertFalse("instance-id" in md2)
 
     def test_configfile_with_instance_id(self):
@@ -71,10 +71,10 @@ class TestVmwareConfigFile(CiTestCase):
         cf = ConfigFile("tests/data/vmware/cust-dhcp-2nic-instance-id.cfg")
         conf = Config(cf)
 
-        (md1, _) = get_non_network_data_from_vmware_cust_cfg(conf)
+        md1, _ = get_non_network_data_from_vmware_cust_cfg(conf)
         self.assertEqual(md1["instance-id"], conf.instance_id, "instance-id")
 
-        (md2, _) = get_non_network_data_from_vmware_cust_cfg(conf)
+        md2, _ = get_non_network_data_from_vmware_cust_cfg(conf)
         self.assertEqual(md2["instance-id"], conf.instance_id, "instance-id")
 
     def test_configfile_static_2nics(self):
@@ -414,8 +414,7 @@ class TestVmwareNetConfig(CiTestCase):
 
     def test_non_primary_nic_without_gateway(self):
         """A non primary nic set is not required to have a gateway."""
-        config = textwrap.dedent(
-            """\
+        config = textwrap.dedent("""\
             [NETWORK]
             NETWORKING = yes
             BOOTPROTO = dhcp
@@ -432,8 +431,7 @@ class TestVmwareNetConfig(CiTestCase):
             BOOTPROTO = static
             IPADDR = 10.20.87.154
             NETMASK = 255.255.252.0
-            """
-        )
+            """)
         nc = self._get_NicConfigurator(config)
         self.assertEqual(
             [
@@ -456,8 +454,7 @@ class TestVmwareNetConfig(CiTestCase):
 
     def test_non_primary_nic_with_gateway(self):
         """A non primary nic set can have a gateway."""
-        config = textwrap.dedent(
-            """\
+        config = textwrap.dedent("""\
             [NETWORK]
             NETWORKING = yes
             BOOTPROTO = dhcp
@@ -475,8 +472,7 @@ class TestVmwareNetConfig(CiTestCase):
             IPADDR = 10.20.87.154
             NETMASK = 255.255.252.0
             GATEWAY = 10.20.87.253
-            """
-        )
+            """)
         nc = self._get_NicConfigurator(config)
         self.assertEqual(
             [
@@ -507,8 +503,7 @@ class TestVmwareNetConfig(CiTestCase):
 
     def test_cust_non_primary_nic_with_gateway_(self):
         """A customer non primary nic set can have a gateway."""
-        config = textwrap.dedent(
-            """\
+        config = textwrap.dedent("""\
             [NETWORK]
             NETWORKING = yes
             BOOTPROTO = dhcp
@@ -535,8 +530,7 @@ class TestVmwareNetConfig(CiTestCase):
 
             [DATETIME]
             UTC = yes
-            """
-        )
+            """)
         nc = self._get_NicConfigurator(config)
         self.assertEqual(
             [
@@ -567,8 +561,7 @@ class TestVmwareNetConfig(CiTestCase):
 
     def test_a_primary_nic_with_gateway(self):
         """A primary nic set can have a gateway."""
-        config = textwrap.dedent(
-            """\
+        config = textwrap.dedent("""\
             [NETWORK]
             NETWORKING = yes
             BOOTPROTO = dhcp
@@ -587,8 +580,7 @@ class TestVmwareNetConfig(CiTestCase):
             NETMASK = 255.255.252.0
             PRIMARY = true
             GATEWAY = 10.20.87.253
-            """
-        )
+            """)
         nc = self._get_NicConfigurator(config)
         self.assertEqual(
             [

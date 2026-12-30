@@ -36,16 +36,12 @@ meta: MetaSchema = {
     "description": MODULE_DESCRIPTION,
     "distros": distros,
     "frequency": PER_INSTANCE,
-    "examples": [
-        dedent(
-            """\
+    "examples": [dedent("""\
             ssh_import_id:
              - user
              - gh:user
              - lp:user
-            """
-        )
-    ],
+            """)],
     "activate_by_schema_keys": [],
 }
 
@@ -79,9 +75,9 @@ def handle(name: str, cfg: Config, cloud: Cloud, args: list) -> None:
         return
 
     # import for cloudinit created users
-    (users, _groups) = ug_util.normalize_users_groups(cfg, cloud.distro)
+    users, _groups = ug_util.normalize_users_groups(cfg, cloud.distro)
     elist = []
-    for (user, user_cfg) in users.items():
+    for user, user_cfg in users.items():
         import_ids = []
         if user_cfg["default"]:
             import_ids = util.get_cfg_option_list(cfg, "ssh_import_id", [])

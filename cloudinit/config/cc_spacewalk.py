@@ -27,16 +27,12 @@ meta: MetaSchema = {
     "description": MODULE_DESCRIPTION,
     "distros": ["rhel", "fedora", "openeuler"],
     "frequency": PER_INSTANCE,
-    "examples": [
-        dedent(
-            """\
+    "examples": [dedent("""\
             spacewalk:
               server: <url>
               proxy: <proxy host>
               activation_key: <key>
-            """
-        )
-    ],
+            """)],
     "activate_by_schema_keys": ["spacewalk"],
 }
 

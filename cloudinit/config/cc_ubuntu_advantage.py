@@ -23,8 +23,7 @@ meta: MetaSchema = {
     "id": "cc_ubuntu_advantage",
     "name": "Ubuntu Advantage",
     "title": "Configure Ubuntu Advantage support services",
-    "description": dedent(
-        """\
+    "description": dedent("""\
         Attach machine to an existing Ubuntu Advantage support contract and
         enable or disable support services such as Livepatch, ESM,
         FIPS and FIPS Updates. When attaching a machine to Ubuntu Advantage,
@@ -43,21 +42,16 @@ meta: MetaSchema = {
         a reboot to ensure the machine is running the FIPS-compliant kernel.
         See `Power State Change`_ for information on how to configure
         cloud-init to perform this reboot.
-        """
-    ),
+        """),
     "distros": distros,
     "examples": [
-        dedent(
-            """\
+        dedent("""\
         # Attach the machine to an Ubuntu Advantage support contract with a
         # UA contract token obtained from %s.
         ubuntu_advantage:
           token: <ua_contract_token>
-    """
-            % UA_URL
-        ),
-        dedent(
-            """\
+    """ % UA_URL),
+        dedent("""\
         # Attach the machine to an Ubuntu Advantage support contract enabling
         # only fips and esm services. Services will only be enabled if
         # the environment supports said service. Otherwise warnings will
@@ -67,10 +61,8 @@ meta: MetaSchema = {
           enable:
           - fips
           - esm
-    """
-        ),
-        dedent(
-            """\
+    """),
+        dedent("""\
         # Attach the machine to an Ubuntu Advantage support contract and enable
         # the FIPS service.  Perform a reboot once cloud-init has
         # completed.
@@ -80,10 +72,8 @@ meta: MetaSchema = {
           token: <ua_contract_token>
           enable:
           - fips
-        """
-        ),
-        dedent(
-            """\
+        """),
+        dedent("""\
         # Set a http(s) proxy before attaching the machine to an
         # Ubuntu Advantage support contract and enabling the FIPS service.
         ubuntu_advantage:
@@ -97,34 +87,27 @@ meta: MetaSchema = {
             ua_apt_https_proxy: 'https://10.0.10.10:3128'
           enable:
           - fips
-        """
-        ),
-        dedent(
-            """\
+        """),
+        dedent("""\
         # On Ubuntu PRO instances, auto-attach but enable no PRO services.
         ubuntu_advantage:
           enable: []
           enable_beta: []
-        """
-        ),
-        dedent(
-            """\
+        """),
+        dedent("""\
         # Enable esm and beta realtime-kernel services in Ubuntu Pro instances.
         ubuntu_advantage:
           enable:
           - esm
           enable_beta:
           - realtime-kernel
-        """
-        ),
-        dedent(
-            """\
+        """),
+        dedent("""\
         # Disable auto-attach in Ubuntu Pro instances.
         ubuntu_advantage:
           features:
             disable_auto_attach: True
-        """
-        ),
+        """),
     ],
     "frequency": PER_INSTANCE,
     "activate_by_schema_keys": ["ubuntu_advantage", "ubuntu-advantage"],
