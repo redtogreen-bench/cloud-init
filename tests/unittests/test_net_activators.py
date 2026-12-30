@@ -325,10 +325,11 @@ class TestActivatorsBringDown:
         assert m_subp.call_args_list[0] == expected_call_list[0]
 
 
-class TestNetworkManagerActivatorBringUp:
-    def fake_isfile_no_nmconn(filename):
-        return False if filename.endswith(".nmconnection") else True
+def fake_isfile_no_nmconn(filename):
+    return False if filename.endswith(".nmconnection") else True
 
+
+class TestNetworkManagerActivatorBringUp:
     @patch("cloudinit.subp.subp", return_value=("", ""))
     @patch(
         "cloudinit.net.network_manager.available_nm_ifcfg_rh",
